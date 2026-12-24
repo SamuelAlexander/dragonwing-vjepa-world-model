@@ -1,0 +1,4 @@
+model vjepa21_vitb_img_384x288_float.tflite  governor=performance  runs=50
+npu-default  mean    38.98 ms  p50    39.10  p90    39.18  first  36518 ms  cos 0.99974 (min 0.99703)
+npu-burst    mean    28.49 ms  p50    28.81  p90    28.98  first  38587 ms  cos 0.99974 (min 0.99703)
+appended 2 rows to /home/ubuntu/projects/dragonwing-vjepa-world-model/results/bench_log.csv

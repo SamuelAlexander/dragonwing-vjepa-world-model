@@ -1,0 +1,22 @@
+meter thresholds from results/thresholds/summary.json: hm? 2.3, surprised! 5.3
+loaded in 2.3 s; first invoke 65 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 11: 11.0 FPS, encoder 61.6 ms, draw 67 ms
+frame 16: 2.8 FPS, encoder 61.5 ms, draw 69 ms, surprise 500 ms/window
+frame 27: 10.5 FPS, encoder 61.7 ms, draw 77 ms, surprise 500 ms/window
+frame 38: 11.0 FPS, encoder 63.1 ms, draw 76 ms, surprise 500 ms/window
+frame 49: 10.9 FPS, encoder 61.8 ms, draw 76 ms, surprise 501 ms/window
+frame 60: 10.0 FPS, encoder 61.9 ms, draw 84 ms, surprise 501 ms/window
+frame 70: 10.0 FPS, encoder 62.4 ms, draw 84 ms, surprise 501 ms/window
+frame 80: 9.9 FPS, encoder 62.5 ms, draw 85 ms, surprise 501 ms/window
+frame 90: 9.7 FPS, encoder 62.4 ms, draw 86 ms, surprise 501 ms/window
+frame 100: 9.9 FPS, encoder 62.4 ms, draw 84 ms, surprise 501 ms/window
+frame 110: 10.0 FPS, encoder 62.3 ms, draw 85 ms, surprise 502 ms/window
+frame 121: 10.0 FPS, encoder 62.3 ms, draw 85 ms, surprise 502 ms/window
+frame 132: 10.1 FPS, encoder 62.2 ms, draw 85 ms, surprise 502 ms/window
+frame 142: 9.9 FPS, encoder 62.3 ms, draw 85 ms, surprise 502 ms/window
+frame 152: 10.0 FPS, encoder 62.4 ms, draw 85 ms, surprise 502 ms/window
+frame 163: 10.1 FPS, encoder 62.1 ms, draw 85 ms, surprise 502 ms/window
+frame 173: 9.9 FPS, encoder 62.1 ms, draw 85 ms, surprise 502 ms/window
+{"source": "test-data/lounge-vanish.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 65.3, "encoder_ms_mean": 62.37, "encoder_ms_p50": 62.21, "draw_ms_p50": 84.5, "loop_ms_p50": 98.7, "fps_end_to_end": 10.13, "surprise_ms_p50": 502.0}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

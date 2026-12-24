@@ -1,0 +1,64 @@
+loaded in 1.2 s; first invoke 63 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 12: 11.5 FPS, encoder 62.2 ms, draw 68 ms
+frame 16: 1.9 FPS, encoder 64.4 ms, draw 70 ms
+frame 29: 12.3 FPS, encoder 61.2 ms, draw 73 ms
+frame 42: 12.4 FPS, encoder 61.5 ms, draw 72 ms
+frame 55: 12.4 FPS, encoder 61.2 ms, draw 72 ms
+frame 68: 12.3 FPS, encoder 61.2 ms, draw 73 ms
+frame 80: 11.9 FPS, encoder 61.4 ms, draw 74 ms
+frame 93: 12.1 FPS, encoder 61.5 ms, draw 74 ms
+frame 106: 12.2 FPS, encoder 61.3 ms, draw 74 ms
+frame 119: 12.2 FPS, encoder 61.3 ms, draw 73 ms
+frame 132: 12.1 FPS, encoder 61.3 ms, draw 74 ms
+frame 145: 12.2 FPS, encoder 61.1 ms, draw 73 ms
+frame 158: 12.3 FPS, encoder 60.9 ms, draw 72 ms
+frame 171: 12.2 FPS, encoder 61.3 ms, draw 73 ms
+frame 184: 12.1 FPS, encoder 61.3 ms, draw 74 ms
+frame 197: 12.1 FPS, encoder 61.3 ms, draw 74 ms
+{"source": "/dev/video2", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 200, "first_invoke_ms": 63.3, "encoder_ms_mean": 61.58, "encoder_ms_p50": 61.31, "draw_ms_p50": 73.2, "loop_ms_p50": 81.3, "fps_end_to_end": 12.3, "surprise_ms_p50": null}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+ <E> DspTransport call failed, error 0x0000000f
+ <E> DspTransport call failed, error 0x00000010
+ <E> Error from rpc transport
+ <E> skelExecute call failed with err 1003
+ <E> Graph qnn_delegate_graph_0 failed in execution with err 1003
+ <E> fastrpc memory failed to unmap for fd: 20 with length: 72 failed with error: 0x1
+ <E> fastrpc memory unmap error reporting failed
+ <E> UnMapping buffer fd 20 from FastRpc failed on domain 3
+ <E> DspTransport call failed, error 0x0000000f
+ <E> Error from rpc transport. transportStatus = 15
+ <E> Failed to delete context 1. Error (1003) through transport layer
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> exits with 2147483647, undefined m_mutex handle object
+ <E> Failed to clean up context 0x1 with error 1003
+ <E> DspTransport call failed, error 0x0000000f
+ <E> Error from rpc transport. transportStatus = 15
+ <E> Failed to deregister op packages on deviceId: 0, coreId 0, pdId 0, err = 1003
+ <E> Failed to deregister opPackages on deviceId 0, coreId 0x0, pdId 0, error 1003
+ <E> DspTransport call failed, error 0x0000000f
+ <E> Error from rpc transport
+ <E> Failed to destroy perf context: 13003
+ <E> Failed to destroy perf power config id 1436491904
+ <E> Failed to destroy powerConfigId
+ <E> Failed to destroy perf power config id 1436491904
+ <E> Failed to destroy powerConfigId with error 0x32cb
+ <E> Failed to destroy power config id 1436491904 error 13003
+ <E> DspTransport call failed, error 0x0000000f
+ <E> Error from rpc transport. transportStatus = 15
+ <E> Failed to terminate polling on deviceId: 0, coreId 0, pdId 0, err = 1003
+ <E> Unable to terminate polling on skel side for device 0 core 0 pd 0
+ <E> Transport.teardownLocked: qnn_transport_teardown failed 0x00000200
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc
+ <E> Failed to cleanup device tranport: 1003

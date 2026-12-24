@@ -1,0 +1,19 @@
+loaded in 1.1 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 13: 12.6 FPS, encoder 61.6 ms, draw 55 ms
+frame 16: 1.6 FPS, encoder 62.0 ms, draw 58 ms
+frame 31: 14.3 FPS, encoder 60.9 ms, draw 57 ms
+frame 45: 13.1 FPS, encoder 60.8 ms, draw 58 ms
+frame 59: 13.1 FPS, encoder 60.9 ms, draw 58 ms
+frame 73: 13.0 FPS, encoder 60.9 ms, draw 58 ms
+frame 87: 13.2 FPS, encoder 61.0 ms, draw 58 ms
+frame 101: 13.2 FPS, encoder 60.8 ms, draw 59 ms
+frame 115: 13.2 FPS, encoder 61.0 ms, draw 60 ms
+frame 129: 13.2 FPS, encoder 61.1 ms, draw 60 ms
+frame 143: 13.1 FPS, encoder 61.2 ms, draw 60 ms
+frame 157: 13.1 FPS, encoder 60.8 ms, draw 59 ms
+frame 171: 13.3 FPS, encoder 60.8 ms, draw 59 ms
+frame 185: 13.2 FPS, encoder 61.1 ms, draw 59 ms
+frame 199: 13.2 FPS, encoder 61.2 ms, draw 59 ms
+{"source": "/dev/video0", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 200, "first_invoke_ms": 63.7, "encoder_ms_mean": 61.04, "encoder_ms_p50": 60.99, "draw_ms_p50": 59.0, "loop_ms_p50": 75.6, "fps_end_to_end": 13.22, "surprise_ms_p50": null}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

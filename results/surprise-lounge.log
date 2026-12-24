@@ -1,0 +1,20 @@
+third_party/pylib/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py:103: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+lounge_original: 180 frames at 24.00 fps, crop (240, 0, 1440, 1080), device mps
+features (180, 24, 32, 768): median 246.6 ms/frame (Mac mps)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+mean L1 by mask token: [0.5727 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841] -> mask_index 0
+surprise: 38 windows, median 6017 ms/window (Mac mps); L1 median 0.5722, max 0.6001 at frame 70
+third_party/pylib/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py:103: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+lounge_vanish: 180 frames at 24.00 fps, crop (240, 0, 1440, 1080), device mps
+features (180, 24, 32, 768): median 211.6 ms/frame (Mac mps)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+mean L1 by mask token: [0.5712 0.5764 0.5764 0.5764 0.5764 0.5764 0.5764 0.5764 0.5764 0.5764] -> mask_index 0
+surprise: 38 windows, median 2847 ms/window (Mac mps); L1 median 0.5730, max 0.6208 at frame 98

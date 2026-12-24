@@ -1,0 +1,19 @@
+meter thresholds from results/thresholds/summary.json: hm? 2.3, surprised! 5.3
+loaded in 2.2 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 13: 12.9 FPS, encoder 62.1 ms, draw 49 ms
+frame 16: 1.8 FPS, encoder 61.9 ms, draw 53 ms, surprise 499 ms/window
+frame 30: 13.7 FPS, encoder 61.9 ms, draw 58 ms, surprise 499 ms/window
+frame 44: 13.4 FPS, encoder 61.6 ms, draw 58 ms, surprise 500 ms/window
+frame 58: 13.3 FPS, encoder 61.7 ms, draw 58 ms, surprise 500 ms/window
+frame 71: 12.1 FPS, encoder 61.5 ms, draw 66 ms, surprise 500 ms/window
+frame 83: 11.8 FPS, encoder 61.6 ms, draw 66 ms, surprise 500 ms/window
+frame 96: 12.1 FPS, encoder 61.5 ms, draw 66 ms, surprise 500 ms/window
+frame 109: 12.3 FPS, encoder 61.6 ms, draw 66 ms, surprise 500 ms/window
+frame 122: 12.4 FPS, encoder 61.5 ms, draw 66 ms, surprise 500 ms/window
+frame 135: 12.4 FPS, encoder 61.4 ms, draw 66 ms, surprise 500 ms/window
+frame 148: 12.5 FPS, encoder 61.3 ms, draw 66 ms, surprise 500 ms/window
+frame 161: 12.4 FPS, encoder 61.4 ms, draw 66 ms, surprise 500 ms/window
+frame 174: 12.5 FPS, encoder 61.7 ms, draw 65 ms, surprise 500 ms/window
+{"source": "test-data/lounge-vanish.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 63.5, "encoder_ms_mean": 61.84, "encoder_ms_p50": 61.6, "draw_ms_p50": 65.3, "loop_ms_p50": 79.4, "fps_end_to_end": 12.6, "surprise_ms_p50": 500.0}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

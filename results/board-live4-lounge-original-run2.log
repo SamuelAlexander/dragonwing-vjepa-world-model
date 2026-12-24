@@ -1,0 +1,85 @@
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+ <E> fastrpc memory map for fd: 21 with length: 203423744 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 21 to FastRpc failed on domain 3
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 203423744
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 256 context 1 deviceId 0 coreId 0 pdId 0 with err 1002
+ <E> Context create from binary failed for deviceId 0 coreId 0 pdId 0 for context 1, err 1002
+ <E> Context 1 failed on pd 0
+ <E> fastrpc memory map for fd: 48 with length: 715128832 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 48 to FastRpc failed on domain 4
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 715128832
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 256 context 2 deviceId 1 coreId 0 pdId 0 with err 1002
+ <E> Context create from binary failed for deviceId 1 coreId 0 pdId 0 for context 2, err 1002
+ <E> Context 2 failed on pd 0
+ <E> fastrpc memory map for fd: 58 with length: 715128832 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 58 to FastRpc failed on domain 20
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 715128832
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 256 context 2 deviceId 1 coreId 0 pdId 2 with err 1002
+ <E> Context create from binary failed for deviceId 1 coreId 0 pdId 2 for context 2, err 1002
+ <E> Context 2 failed on pd 2
+ <E> fastrpc memory map for fd: 76 with length: 767557632 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 76 to FastRpc failed on domain 4
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 767557632
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 257 context 3 deviceId 1 coreId 0 pdId 0 with err 1002
+ <E> Context create from binary failed for deviceId 1 coreId 0 pdId 0 for context 3, err 1002
+ <E> Context 3 failed on pd 0
+ <E> fastrpc memory map for fd: 76 with length: 767557632 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 76 to FastRpc failed on domain 20
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 767557632
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 257 context 3 deviceId 1 coreId 0 pdId 2 with err 1002
+ <E> Context create from binary failed for deviceId 1 coreId 0 pdId 2 for context 3, err 1002
+ <E> Context 3 failed on pd 2
+ <E> fastrpc memory map for fd: 76 with length: 767557632 failed with error: 0x1
+ <E> fastrpc memory map error reporting failed
+ <E> Mapping buffer fd 76 to FastRpc failed on domain 28
+ <E> SharedMemoryMod failed to Map Buffer to SMMU for domain 0
+ <E> Failed to map buffer of size 767557632
+ <E> Failed to map weights buffer to device!
+ <E> Could not allocate persistent weights buffer!
+ <E> Failed to initialize graph memory
+ <E> Failed to initialize graph with id 257 context 3 deviceId 1 coreId 0 pdId 3 with err 1002
+ <E> Context create from binary failed for deviceId 1 coreId 0 pdId 3 for context 3, err 1002
+ <E>loaded in 3.2 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 11: 10.9 FPS, encoder 62.0 ms, draw 67 ms
+frame 16: 2.8 FPS, encoder 61.8 ms, draw 70 ms, surprise 464 ms/window
+frame 27: 10.7 FPS, encoder 62.7 ms, draw 76 ms, surprise 462 ms/window
+frame 39: 11.0 FPS, encoder 63.2 ms, draw 75 ms, surprise 462 ms/window
+frame 50: 10.7 FPS, encoder 62.4 ms, draw 77 ms, surprise 462 ms/window
+frame 61: 10.0 FPS, encoder 61.8 ms, draw 85 ms, surprise 462 ms/window
+frame 71: 10.0 FPS, encoder 62.0 ms, draw 85 ms, surprise 462 ms/window
+frame 81: 9.9 FPS, encoder 61.6 ms, draw 84 ms, surprise 462 ms/window
+frame 91: 9.9 FPS, encoder 61.5 ms, draw 84 ms, surprise 462 ms/window
+frame 101: 9.9 FPS, encoder 61.9 ms, draw 84 ms, surprise 460 ms/window
+frame 111: 9.7 FPS, encoder 61.7 ms, draw 85 ms, surprise 460 ms/window
+frame 121: 9.6 FPS, encoder 61.9 ms, draw 85 ms, surprise 460 ms/window
+frame 131: 9.9 FPS, encoder 61.8 ms, draw 85 ms, surprise 460 ms/window
+frame 141: 10.0 FPS, encoder 61.6 ms, draw 85 ms, surprise 460 ms/window
+frame 151: 10.0 FPS, encoder 61.8 ms, draw 85 ms, surprise 460 ms/window
+frame 162: 10.1 FPS, encoder 61.7 ms, draw 85 ms, surprise 460 ms/window
+frame 173: 10.1 FPS, encoder 61.5 ms, draw 85 ms, surprise 459 ms/window
+{"source": "test-data/lounge-original.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 64.1, "encoder_ms_mean": 62.17, "encoder_ms_p50": 61.88, "draw_ms_p50": 84.3, "loop_ms_p50": 99.1, "fps_end_to_end": 10.09, "surprise_ms_p50": 459.0}

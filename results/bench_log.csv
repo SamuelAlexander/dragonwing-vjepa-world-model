@@ -1,0 +1,6 @@
+date,model,config,core,mean_ms,p50_ms,p90_ms,load_and_first_ms,cos_mean,cos_min,max_abs,runs,governor
+2026-12-10 07:03,vjepa21_vitb_img_512x384_float.tflite,cpu8,,765.14,763.41,776.28,1036.0,1.0,1.0,0.0,50,performance
+2026-12-10 07:04,vjepa21_vitb_img_512x384_float.tflite,npu-default,0,87.84,87.91,87.99,22888.0,0.99973,0.9962,0.554,50,performance
+2026-12-10 07:04,vjepa21_vitb_img_512x384_float.tflite,npu-burst,0,62.86,62.99,63.12,22930.0,0.99973,0.9962,0.554,50,performance
+2026-12-10 07:05,vjepa21_vitb_img_384x288_float.tflite,npu-default,0,38.98,39.1,39.18,36518.0,0.99974,0.99703,0.428,50,performance
+2026-12-10 07:05,vjepa21_vitb_img_384x288_float.tflite,npu-burst,0,28.49,28.81,28.98,38587.0,0.99974,0.99703,0.428,50,performance

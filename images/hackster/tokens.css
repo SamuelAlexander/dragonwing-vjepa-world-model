@@ -1,0 +1,121 @@
+/* Brand tokens (v4, petrol and copper), the same values as scripts/brand_tokens.py.
+   Grounds are PNGs from grounds.py (brand/tools/render.py, kind "ground"): petrol with a
+   teal lift and copper light from an edge, fine grain. A live page may use --ground-css
+   below (the same composition without grain) or --petrol flat. Two palettes: the brand
+   surface, and the footage set (--cv-*), which is never petrol, copper or the accent.
+   Only the states are shared. The v1 names at the end map to the nearest v4 color. */
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Montserrat"; src: url("fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+
+:root {
+  /* grounds */
+  --ink: #0D1715;         /* darkest end; label plates on footage; letterbox */
+  --petrol: #172825;      /* where most of a frame sits */
+  --petrol-lit: #1D332E;  /* the far end of the ramp */
+  --teal: #224A44;        /* the cool lift in one corner; copper text not on its core */
+  --oxide: #702B1B;       /* the body of the copper light; no text on it */
+  --copper-light: #B8582C;/* the core of the copper light, at an edge; no text on it */
+  /* the lap ground for a live page, no grain (the PNGs carry the grain). CSS has no warp:
+     two offset copper ellipses of different size bend the edge so it is not one straight
+     seam, and a faint second oxide note at the far foot (about a quarter strength) answers
+     the main light. No dark band where copper meets petrol. */
+  --ground-css:
+    radial-gradient(ellipse 30% 46% at 100% 100%, rgba(184, 88, 44, .80), transparent 72%),
+    radial-gradient(ellipse 44% 30% at 84% 108%, rgba(112, 43, 27, .72), transparent 72%),
+    radial-gradient(ellipse 22% 60% at 104% 70%, rgba(112, 43, 27, .45), transparent 72%),
+    radial-gradient(ellipse 26% 22% at 8% 112%, rgba(112, 43, 27, .30), transparent 72%),
+    radial-gradient(ellipse 36% 56% at 98% 0%, rgba(34, 74, 68, .85), transparent 70%),
+    linear-gradient(160deg, #0D1715 0%, #172825 55%, #1D332E 100%);
+  /* the panel beside footage: a wash along the foot rising up the outer (left) edge, no round spot */
+  --ground-panel-css:
+    radial-gradient(ellipse 120% 22% at 55% 107%, rgba(184, 88, 44, .80), transparent 70%),
+    radial-gradient(ellipse 18% 40% at -7% 93%, rgba(112, 43, 27, .75), transparent 70%),
+    radial-gradient(ellipse 90% 30% at 15% 110%, rgba(112, 43, 27, .70), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 5% -4%, rgba(34, 74, 68, .80), transparent 70%),
+    linear-gradient(165deg, #0D1715 0%, #172825 55%, #1D332E 100%);
+  --bg: var(--ink);
+  --plate: rgba(8, 15, 14, .42);   /* the one plate a diagram may have (the board) */
+
+  /* lines */
+  --line: #314A45;        /* hairlines (2 px at 1600 wide), plate borders */
+  --haze: #6F908A;        /* connectors, baseline bars: 4.4:1 on petrol; never text */
+
+  /* text */
+  --text: #F2F4EE;        /* bone: 13.9:1 on petrol */
+  --text-2: #ACBEB9;      /* secondary: 7.9:1 */
+
+  /* the accent: copper, marking what the image is about in two to four small places: a
+     title's key word, the key number and the rule under it, the winning bar or first
+     series, the reader's code (frame, name, its line out), the progress line on the strip.
+     Never a whole title, never a fill behind text. Never on footage. */
+  --accent: #EC8A46;      /* 6.1:1 on petrol. On a ground: 4.5:1 at the worst pixel, or 3:1 when
+                             it is Bold/ExtraBold at 24 px and up; never smaller than that */
+
+  /* the light sheet */
+  --bone: #F2F4EE;  --bone-lit: #F7F8F4;  --bone-dim: #E2E7DF;  --line-light: #C4CEC7;
+  --text-on-bone: #172825;  --text-2-on-bone: #4A605A;  --accent-on-bone: #A8521C;
+  --apricot: #F0CCB2;  --apricot-pale: #F4DECD;  --sage-pale: #D9E7DE;
+
+  /* states: only for what they mean; the same hexes on footage. State color is the strongest
+     signal on a frame and only for events that need attention: calm by default, amber while a
+     timer runs, red when the app raises an alert (to the security desk, a fall), green when it
+     is resolved. */
+  --ok: #4ED68C;          /* resolved: 8.3:1 */
+  --warn: #FACA34;        /* a running timer: 9.9:1; ink on it 11.8:1 */
+  --alert: #F0343A;       /* an alert's box (1.5 x the stroke) and the chip's frame; as text only Bold 24 px and up (3.9:1 on petrol) */
+  --alert-fill: #B21820;  /* the alert chip and alert blocks, behind bone text (6.2:1) */
+
+  /* footage set (fine.py): class colors in hand-out order */
+  --cv-0: #1E9EFF;        /* azure: the default, counted, owned, one class */
+  --cv-1: #FF7AC8;        /* pink: not beside an alert state */
+  --cv-2: #54DCE8;        /* aqua */
+  --cv-3: #A78BFA;        /* violet */
+  --cv-4: #C6F24E;        /* lime: not beside a warn state */
+  --cv-zone: #54DCE8;     /* zones: a solid aqua band 6 px per 1600 inside the boundary (90 %), then a tint
+                             from 38 % fading inward to 3 %; counting lines: 6 px, an open 10 px square at each end */
+  --cv-zone-deep: #0096AC;/* the zone's fading tint on a bright floor (its band stays aqua, with a 1 px ink edge outside) */
+  --cv-seen: #F2F4EE;     /* corner ticks, 2 px at 85 %, ink beside them; three sets a frame at most */
+  --cv-left: #58CEF8;  --cv-right: #FF94D4;   /* a skeleton's left and right limbs */
+  --cv-plate: #0D1715;    /* label plates, opaque; the alert chip is --alert-fill with bone text and a
+                             2 px --alert frame, at headline size, on a box of 7.5 px per 1600 */
+  --cv-box: 5px;          /* per 1600 px of frame width: a counted, owned or state box (was 4); alert 1.5 x */
+
+  /* type: Montserrat only */
+  --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --w-title: 800;  --w-name: 700;  --w-sub: 600;  --w-body: 500;
+  --caps: .14em;          /* tracking of the small capitals on a diagram (CODEC, GPU) */
+  --figures-still: proportional-nums lining-nums;   /* numbers on stills: Montserrat's default figures */
+  --figures-video: tabular-nums lining-nums;        /* only for a timer that ticks in video */
+
+  /* the corner mark on a brand ground: bone at 85 % (petrol on the light sheet), height 3.5 %
+     of the short side on full-size surfaces, 5 % (--mark-size-small) on the surfaces seen as a
+     feed tile (thumbnail, GitHub preview, Hackster cover, LinkedIn or X, Short cover);
+     its outer edge on the text margin, its bottom on the bottom margin;
+     on 9:16 its bottom sits on the safe line 440 px above the foot (of 1920), at the left text
+     margin. On bare footage it is the 35 % black-or-white bug. */
+  --mark-alpha: .85;
+  --mark-size: 3.5;       /* % of the short side */
+  --mark-size-small: 5;   /* % of the short side, on feed tiles (about 9 to 18 px at phone size) */
+  --safe-9x16: 220px 140px 440px 60px;   /* top right bottom left at 1080 x 1920 (bin/safezone-sheet) */
+
+  /* shape */
+  --hairline: 2px;
+  --stroke: 3px;          /* video connectors in a 1600 px diagram */
+  --stroke-key: 3px;      /* the path the diagram is about, in --accent */
+  --progress: 3px;        /* the strip's progress line at 1600 wide, in --accent */
+  --radius: 0;
+
+  /* chart series on the light sheet, in order (mauve fourth: olive sat too close to ink) */
+  --series-light-1: #A8521C; --series-light-2: #172825; --series-light-3: #006477;
+  --series-light-4: #924E7A; --series-light-5: #424E08;
+
+  /* v1 names (before 14 Dec 2026), so pages written for v1 still render; new pages use
+     the names above */
+  --panel: var(--petrol);  --card: var(--petrol-lit);  --card-ours: var(--teal);
+  --chip: var(--line);  --arrow: var(--haze);  --ours-line: var(--text-2);
+  --accent-line: var(--accent);  --accent-glow: var(--oxide);
+  --bar: 6px;  --border: 2px;  --gap: 24px;
+}

@@ -1,0 +1,8 @@
+  self.gen = func(*args, **kwds)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+check vs cached baseline (lounge_vanish, ends [np.int64(98), np.int64(30)]): recomputed [0.62079 0.57097] cached [0.62079 0.57097]
+nf16c6s2 (cached baseline): lounge_original peak +8.9 sigma at frame 70; lounge_vanish peak +15.4 at frame 98, at the event +15.4 (window end 98); windows 38; baseline L1 0.5722; Mac mps median 4993 ms/window
+nf8c3s2: lounge_original peak +4.5 sigma at frame 98; lounge_vanish peak +11.7 at frame 94, at the event +11.7 (window end 94); windows 42; baseline L1 0.5567; Mac mps median 961 ms/window
+nf8c3s2t: lounge_original peak +4.0 sigma at frame 98; lounge_vanish peak +10.5 at frame 94, at the event +10.5 (window end 94); windows 42; baseline L1 0.5557; Mac mps median 824 ms/window
+nf8c3s4: lounge_original peak +3.3 sigma at frame 72; lounge_vanish peak +7.4 at frame 96, at the event +7.4 (window end 96); windows 38; baseline L1 0.5602; Mac mps median 1247 ms/window

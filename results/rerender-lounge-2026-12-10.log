@@ -1,0 +1,26 @@
+lounge_original: 180 frames at 24.00 fps, crop (240, 0, 1440, 1080), device mps
+  self.gen = func(*args, **kwds)
+features (180, 24, 32, 768): median 97.5 ms/frame (Mac mps)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+mean L1 by mask token: [0.5727 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841 0.5841] -> mask_index 0
+surprise: 38 windows, median 1734 ms/window (Mac mps); L1 median 0.5722, max 0.6001 at frame 70
+lounge_vanish: 180 frames at 24.00 fps, crop (240, 0, 1440, 1080), device mps
+  self.gen = func(*args, **kwds)
+features (180, 24, 32, 768): median 97.7 ms/frame (Mac mps)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+mean L1 by mask token: [0.572  0.5769 0.5769 0.5769 0.5769 0.5769 0.5769 0.5769 0.5769 0.5769] -> mask_index 0
+surprise: 38 windows, median 1731 ms/window (Mac mps); L1 median 0.5728, max 0.6214 at frame 98
+original clip: peak +8.9 sigma; man vanishes (edit): peak +15.6 sigma at frame 98 (event at frame 92); baseline L1 0.5722, MAD 0.0031
+wrote images/surprise-lounge.png
+lounge_vanish: 180 frames, 32x24 tiles, surprise yes
+wrote results/explainer/lounge_vanish_grid.mp4
+wrote results/explainer/lounge_vanish_dashboard.mp4
+wrote results/explainer/lounge_vanish_hero.mp4
+wrote hero.jpg 1440 x 1080
+wrote lounge-strip.jpg 2184 x 540
+wrote panel-tiles.jpg 702 x 522
+wrote panel-meaning.jpg 702 x 522
+wrote panel-find.jpg 702 x 522
+CHAIN DONE

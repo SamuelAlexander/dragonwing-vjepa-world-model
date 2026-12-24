@@ -1,0 +1,8 @@
+# du -sb on the IQ-9075, bytes
+404106756	models/vjepa21_vitb_img_512x384_float.tflite
+1425674908	models/vjepa2_vitl_target_nf8c3s2_float.tflite
+1529733244	models/vjepa2_vitl_ctxpred_nf8c3s2_float.tflite
+1700255892	cache/qnn
+273465969	venv
+Filesystem        1B-blocks        Used   Available Use% Mounted on
+/dev/sda3      120166367232 85618470912 29555879936  75% /

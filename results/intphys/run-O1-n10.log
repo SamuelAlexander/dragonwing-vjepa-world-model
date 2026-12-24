@@ -1,0 +1,17 @@
+third_party/pylib/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+checkpoint keys: ['encoder', 'predictor', 'scaler', 'target_encoder', 'epoch', 'loss', 'batch_size', 'world_size']
+loaded: {'context': ('encoder', 0, []), 'target': ('target_encoder', 0, []), 'predictor': ('predictor', 0, [])}
+/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/contextlib.py:103: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+O1/01: I max 0.6074  P max 0.6004  I max 0.6019  P max 0.6126 (170 s)
+O1/02: P max 0.6260  I max 0.6548  I max 0.6260  P max 0.6355 (1402 s)
+O1/03: P max 0.5929  I max 0.5929  P max 0.5912  I max 0.5912 (1595 s)
+O1/04: P max 0.5899  I max 0.5904  I max 0.5899  P max 0.5913 (1762 s)
+O1/05: I max 0.5858  I max 0.5894  P max 0.5900  P max 0.5904 (1929 s)
+O1/06: I max 0.5851  P max 0.5844  P max 0.5878  I max 0.5847 (2100 s)
+O1/07: P max 0.5569  I max 0.6349  P max 0.6204  I max 0.6204 (2235 s)
+O1/08: P max 0.5805  I max 0.5956  P max 0.5956  I max 0.5742 (2362 s)
+O1/09: I max 0.5953  P max 0.5958  P max 0.6080  I max 0.5911 (2489 s)
+O1/10: I max 0.5968  P max 0.5968  P max 0.5552  I max 0.6232 (2616 s)
+O1 {"max": {"quadruplets": "3/10", "quad_acc": 0.3, "pairs": "15/40", "pair_acc": 0.375}, "mean": {"quadruplets": "4/10", "quad_acc": 0.4, "pairs": "18/40", "pair_acc": 0.45}}

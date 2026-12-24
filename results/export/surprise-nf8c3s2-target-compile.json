@@ -1,0 +1,7 @@
+{
+ "variant": "nf8c3s2",
+ "graph": "target",
+ "runtime": "tflite",
+ "options": "",
+ "compile_job": "j5m78l9y5"
+}

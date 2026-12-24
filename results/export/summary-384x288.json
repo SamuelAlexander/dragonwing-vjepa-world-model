@@ -1,0 +1,22 @@
+{
+ "size": "384x288",
+ "compile_job": "jgox8oyqg",
+ "profile_job": "jgldlozj5",
+ "inference_job": "jp3d6x33g",
+ "farm_ms": 24.374,
+ "peak_mem_mb": 204.0390625,
+ "layers_by_unit": {
+  "NPU": 600
+ },
+ "out_shape": [
+  1,
+  432,
+  768
+ ],
+ "farm_vs_pytorch": {
+  "max_abs": 0.41655874252319336,
+  "ref_abs_max": 27.051855087280273,
+  "cos_mean": 0.9997345789255634,
+  "cos_min": 0.9969615128669046
+ }
+}

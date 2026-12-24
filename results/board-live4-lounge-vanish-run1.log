@@ -1,0 +1,69 @@
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+Starting stage: Graph Preparation Initializing
+Completed stage: Graph Preparation Initializing (369 us)
+Starting stage: Graph Optimizations
+Completed stage: Graph Optimizations (20288900 us)
+Starting stage: Post Graph Optimization
+Completed stage: Post Graph Optimization (1240395 us)
+Starting stage: Graph Sequencing for Target
+ [                                                  ]   0% [#                                                 ]   2% [##                                                ]   4% [###                                               ]   6% [####                                              ]   8% [#####                                             ]  10% [######                                            ]  12% [#######                                           ]  14% [########                                          ]  16% [#########                                         ]  18% [##########                                        ]  20% [###########                                       ]  22% [############                                      ]  24% [#############                                     ]  26% [##############                                    ]  28% [###############                                   ]  30% [################                                  ]  32% [#################                                 ]  34% [##################                                ]  36% [###################                               ]  38% [####################                              ]  40% [#####################                             ]  42% [######################                            ]  44% [#######################                           ]  46% [########################                          ]  48% [#########################                         ]  50% [##########################                        ]  52% [###########################                       ]  54% [############################                      ]  56% [#############################                     ]  58% [##############################                    ]  60% [###############################                   ]  62% [################################                  ]  64% [#################################                 ]  66% [##################################                ]  68% [###################################               ]  70% [####################################              ]  72% [#####################################             ]  74% [######################################            ]  76% [#######################################           ]  78% [########################################          ]  80% [#########################################         ]  82% [##########################################        ]  84% [###########################################       ]  86% [############################################      ]  88% [#############################################     ]  90% [##############################################    ]  92% [###############################################   ]  94% [################################################  ]  96% [################################################# ]  98% [##################################################] 100%
+Completed stage: Graph Sequencing for Target (20646292 us)
+Starting stage: VTCM Allocation
+Completed stage: VTCM Allocation (3722568 us)
+Starting stage: Parallelization Optimization
+Completed stage: Parallelization Optimization (720415 us)
+Starting stage: Finalizing Graph Sequence
+
+====== DDR bandwidth summary ======
+spill_bytes=416219136
+fill_bytes=504299520
+write_total_bytes=434044928
+read_total_bytes=1665646592
+
+Completed stage: Finalizing Graph Sequence (1008390 us)
+Starting stage: Completion
+Completed stage: Completion (19530 us)
+Starting stage: Graph Preparation Initializing
+Completed stage: Graph Preparation Initializing (1272 us)
+Starting stage: Graph Optimizations
+Completed stage: Graph Optimizations (21674382 us)
+Starting stage: Post Graph Optimization
+Completed stage: Post Graph Optimization (1121595 us)
+Starting stage: Graph Sequencing for Target
+ [                                                  ]   0% [#                                                 ]   2% [##                                                ]   4% [###                                               ]   6% [####                                              ]   8% [#####                                             ]  10% [######                                            ]  12% [#######                                           ]  14% [########                                          ]  16% [#########                                         ]  18% [##########                                        ]  20% [###########                                       ]  22% [############                                      ]  24% [#############                                     ]  26% [##############                                    ]  28% [###############                                   ]  30% [################                                  ]  32% [#################                                 ]  34% [##################                                ]  36% [###################                               ]  38% [####################                              ]  40% [#####################                             ]  42% [######################                            ]  44% [#######################                           ]  46% [########################                          ]  48% [#########################                         ]  50% [##########################                        ]  52% [###########################                       ]  54% [############################                      ]  56% [#############################                     ]  58% [##############################                    ]  60% [###############################                   ]  62% [################################                  ]  64% [#################################                 ]  66% [##################################                ]  68% [###################################               ]  70% [####################################              ]  72% [#####################################             ]  74% [######################################            ]  76% [#######################################           ]  78% [########################################          ]  80% [#########################################         ]  82% [##########################################        ]  84% [###########################################       ]  86% [############################################      ]  88% [#############################################     ]  90% [##############################################    ]  92% [###############################################   ]  94% [################################################  ]  96% [################################################# ]  98% [##################################################] 100%
+Completed stage: Graph Sequencing for Target (26007500 us)
+Starting stage: VTCM Allocation
+Completed stage: VTCM Allocation (6199341 us)
+Starting stage: Parallelization Optimization
+Completed stage: Parallelization Optimization (600630 us)
+Starting stage: Finalizing Graph Sequence
+
+====== DDR bandwidth summary ======
+spill_bytes=261619712
+fill_bytes=269484032
+write_total_bytes=275251200
+read_total_bytes=1051121664
+
+Completed stage: Finalizing Graph Sequence (823019 us)
+Starting stage: Completion
+Completed stage: Completion (17584 us)
+loaded in 133.4 s; first invoke 65 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 11: 10.9 FPS, encoder 61.6 ms, draw 68 ms
+frame 16: 2.7 FPS, encoder 61.3 ms, draw 68 ms, surprise 500 ms/window
+frame 27: 10.4 FPS, encoder 62.4 ms, draw 79 ms, surprise 501 ms/window
+frame 38: 10.6 FPS, encoder 62.7 ms, draw 78 ms, surprise 501 ms/window
+frame 49: 10.4 FPS, encoder 61.9 ms, draw 78 ms, surprise 502 ms/window
+frame 59: 9.9 FPS, encoder 62.0 ms, draw 87 ms, surprise 502 ms/window
+frame 69: 9.6 FPS, encoder 61.6 ms, draw 88 ms, surprise 502 ms/window
+frame 79: 9.6 FPS, encoder 61.9 ms, draw 88 ms, surprise 502 ms/window
+frame 89: 9.5 FPS, encoder 61.6 ms, draw 88 ms, surprise 502 ms/window
+frame 99: 9.6 FPS, encoder 61.8 ms, draw 87 ms, surprise 502 ms/window
+frame 109: 9.7 FPS, encoder 61.9 ms, draw 88 ms, surprise 501 ms/window
+frame 119: 9.7 FPS, encoder 62.0 ms, draw 88 ms, surprise 501 ms/window
+frame 129: 9.6 FPS, encoder 61.4 ms, draw 87 ms, surprise 501 ms/window
+frame 139: 9.8 FPS, encoder 61.6 ms, draw 87 ms, surprise 501 ms/window
+frame 149: 9.8 FPS, encoder 61.8 ms, draw 87 ms, surprise 501 ms/window
+frame 159: 9.8 FPS, encoder 61.7 ms, draw 87 ms, surprise 501 ms/window
+frame 169: 9.8 FPS, encoder 61.7 ms, draw 87 ms, surprise 501 ms/window
+frame 179: 10.0 FPS, encoder 61.9 ms, draw 87 ms, surprise 501 ms/window
+{"source": "test-data/lounge-vanish.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 64.5, "encoder_ms_mean": 62.26, "encoder_ms_p50": 61.78, "draw_ms_p50": 86.8, "loop_ms_p50": 101.2, "fps_end_to_end": 9.88, "surprise_ms_p50": 501.0}

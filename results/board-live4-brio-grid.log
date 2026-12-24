@@ -1,0 +1,27 @@
+loaded in 3.3 s; first invoke 65 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 11: 10.8 FPS, encoder 61.7 ms, draw 69 ms
+frame 16: 2.3 FPS, encoder 62.0 ms, draw 70 ms, surprise 508 ms/window
+frame 27: 10.1 FPS, encoder 61.6 ms, draw 83 ms, surprise 504 ms/window
+frame 38: 10.1 FPS, encoder 61.6 ms, draw 82 ms, surprise 504 ms/window
+frame 49: 10.0 FPS, encoder 61.7 ms, draw 83 ms, surprise 503 ms/window
+frame 59: 9.3 FPS, encoder 61.9 ms, draw 91 ms, surprise 503 ms/window
+frame 69: 9.4 FPS, encoder 61.6 ms, draw 92 ms, surprise 503 ms/window
+frame 79: 9.8 FPS, encoder 61.6 ms, draw 87 ms, surprise 504 ms/window
+frame 89: 9.8 FPS, encoder 61.7 ms, draw 86 ms, surprise 504 ms/window
+frame 99: 9.9 FPS, encoder 61.8 ms, draw 85 ms, surprise 504 ms/window
+frame 109: 9.9 FPS, encoder 61.8 ms, draw 86 ms, surprise 503 ms/window
+frame 119: 9.7 FPS, encoder 61.8 ms, draw 87 ms, surprise 503 ms/window
+frame 129: 9.8 FPS, encoder 61.7 ms, draw 87 ms, surprise 503 ms/window
+frame 139: 9.6 FPS, encoder 61.7 ms, draw 88 ms, surprise 502 ms/window
+frame 149: 9.6 FPS, encoder 61.7 ms, draw 88 ms, surprise 502 ms/window
+frame 159: 9.8 FPS, encoder 61.6 ms, draw 87 ms, surprise 504 ms/window
+frame 169: 9.7 FPS, encoder 61.8 ms, draw 87 ms, surprise 504 ms/window
+frame 179: 9.7 FPS, encoder 61.7 ms, draw 87 ms, surprise 504 ms/window
+frame 189: 9.1 FPS, encoder 61.6 ms, draw 93 ms, surprise 503 ms/window
+frame 199: 9.1 FPS, encoder 61.4 ms, draw 93 ms, surprise 502 ms/window
+frame 209: 9.2 FPS, encoder 61.8 ms, draw 93 ms, surprise 502 ms/window
+frame 219: 9.3 FPS, encoder 61.5 ms, draw 92 ms, surprise 502 ms/window
+frame 229: 9.2 FPS, encoder 61.6 ms, draw 92 ms, surprise 502 ms/window
+frame 239: 9.2 FPS, encoder 61.7 ms, draw 93 ms, surprise 502 ms/window
+frame 249: 9.2 FPS, encoder 61.8 ms, draw 93 ms, surprise 502 ms/window
+{"source": "/dev/video2", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 250, "first_invoke_ms": 64.9, "encoder_ms_mean": 62.06, "encoder_ms_p50": 61.7, "draw_ms_p50": 87.8, "loop_ms_p50": 103.5, "fps_end_to_end": 9.66, "surprise_ms_p50": 502.0}

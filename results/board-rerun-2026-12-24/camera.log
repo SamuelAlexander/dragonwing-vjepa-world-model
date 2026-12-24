@@ -1,0 +1,25 @@
+meter thresholds from results/thresholds/summary.json: hm? 2.3, surprised! 5.3
+loaded in 2.9 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 13: 12.4 FPS, encoder 62.1 ms, draw 50 ms
+frame 16: 1.5 FPS, encoder 61.9 ms, draw 53 ms, surprise 504 ms/window
+frame 30: 13.8 FPS, encoder 61.3 ms, draw 58 ms, surprise 501 ms/window
+frame 44: 13.2 FPS, encoder 61.2 ms, draw 58 ms, surprise 499 ms/window
+frame 57: 12.8 FPS, encoder 61.3 ms, draw 59 ms, surprise 499 ms/window
+frame 69: 11.7 FPS, encoder 61.5 ms, draw 69 ms, surprise 499 ms/window
+frame 81: 11.5 FPS, encoder 61.8 ms, draw 71 ms, surprise 499 ms/window
+frame 93: 11.5 FPS, encoder 61.5 ms, draw 71 ms, surprise 499 ms/window
+frame 105: 12.0 FPS, encoder 61.4 ms, draw 68 ms, surprise 499 ms/window
+frame 118: 12.1 FPS, encoder 61.5 ms, draw 68 ms, surprise 500 ms/window
+frame 131: 12.2 FPS, encoder 61.6 ms, draw 67 ms, surprise 499 ms/window
+frame 144: 12.1 FPS, encoder 61.6 ms, draw 67 ms, surprise 499 ms/window
+frame 156: 11.9 FPS, encoder 61.4 ms, draw 69 ms, surprise 499 ms/window
+frame 168: 11.3 FPS, encoder 61.3 ms, draw 72 ms, surprise 499 ms/window
+frame 180: 11.8 FPS, encoder 61.6 ms, draw 70 ms, surprise 499 ms/window
+frame 192: 11.9 FPS, encoder 61.6 ms, draw 66 ms, surprise 499 ms/window
+frame 205: 12.1 FPS, encoder 61.5 ms, draw 68 ms, surprise 499 ms/window
+frame 218: 12.4 FPS, encoder 61.9 ms, draw 66 ms, surprise 499 ms/window
+frame 231: 12.3 FPS, encoder 61.4 ms, draw 66 ms, surprise 499 ms/window
+frame 244: 12.3 FPS, encoder 61.5 ms, draw 67 ms, surprise 499 ms/window
+{"source": "/dev/video0", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 250, "first_invoke_ms": 63.8, "encoder_ms_mean": 61.95, "encoder_ms_p50": 61.53, "draw_ms_p50": 67.2, "loop_ms_p50": 81.7, "fps_end_to_end": 12.24, "surprise_ms_p50": 499.0}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

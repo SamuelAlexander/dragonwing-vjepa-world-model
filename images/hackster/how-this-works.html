@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- "How this works" for Hackster: the README's Mermaid diagram as the studio brand's diagram
+     (templates/diagram.html, round 5: zones as panels, one card per step, state colors with
+     their words), 1600 x 1200. The classes and the arrow script are the template's; the
+     content is this project's. Render: scripts/hackster_pngs.sh (the `low` ground, the two
+     board crops, shoot.mjs, then the mark). Every measured number is a data-num span that
+     scripts/fill_numbers.py fills from results/ (./verify checks they are current).
+     States: the board meter's own words and thresholds (results/thresholds/summary.json);
+     the two photos are panel 4 at the same frame of run 3, the edit "surprised!" (red), the
+     unedited clip "hm?" (amber). -->
+<html lang="en"><head><meta charset="utf-8"><title>How this works</title>
+<style>
+  @font-face { font-family: "Montserrat"; src: url("../../fonts/Montserrat-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Montserrat"; src: url("../../fonts/Montserrat-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Montserrat"; src: url("../../fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+  :root {
+    --bg: #0D1715; --text: #F2F4EE; --text-2: #ACBEB9; --line: #314A45; --haze: #6F908A;
+    --card: #1D332E; --zone: rgba(13, 23, 21, .42); --accent: #EC8A46;
+    --alert: #F0343A; --alert-fill: #B21820; --warn: #FACA34; --ok: #4ED68C; --info: #1E9EFF;
+    --warn-tint: rgba(250, 202, 52, .14); --ok-tint: rgba(78, 214, 140, .12); --info-tint: rgba(30, 158, 255, .12);
+    --ground: url(assets/ground-low-1600x1200.png);
+    --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  }
+  html, body { margin: 0; background: var(--bg); }
+  .frame { position: relative; width: 1600px; height: 1200px; background: var(--bg) var(--ground) 0 0 / 1600px 1200px no-repeat;
+           overflow: hidden; color: var(--text); font-family: var(--font); font-weight: 600; font-kerning: normal; }
+  h1 { position: absolute; left: 61px; top: 46px; margin: 0; font-weight: 800; font-size: 68px; letter-spacing: -.012em; line-height: 1.1; }
+  .lede { position: absolute; left: 64px; top: 130px; margin: 0; font-size: 26px; color: var(--text-2); }
+  .key { color: var(--accent); }
+
+  /* a zone: hairline frame, light ink plate, name and sub line */
+  .zone { position: absolute; box-sizing: border-box; border: 2px solid var(--line); background: var(--zone); }
+  .zone > h2 { position: absolute; left: 18px; top: 14px; margin: 0; font-weight: 700; font-size: 28px; line-height: 1.15; white-space: nowrap; }
+  .zone > p { position: absolute; left: 18px; top: 52px; margin: 0; font-size: 19px; color: var(--text-2); white-space: nowrap; }
+
+  /* a step: one card holds its name, what it does and where it runs */
+  .card { position: absolute; box-sizing: border-box; height: 66px; padding: 0 18px; background: var(--card); border: 2px solid var(--line); }
+  .card .name { position: absolute; left: 18px; top: 7px; font-weight: 700; font-size: 28px; line-height: 1.15; white-space: nowrap; }
+  .card .what { position: absolute; left: 18px; top: 38px; font-size: 19px; line-height: 1.15; color: var(--text-2); white-space: nowrap; }
+  .card .chip { position: absolute; right: 14px; top: 12px; padding: 5px 9px 4px; background: var(--line); font-size: 14px; line-height: 1;
+                letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+  .card.mine { border-color: var(--accent); }
+  .card.mine .name { color: var(--accent); }
+  .card .tag { position: absolute; left: 14px; top: -11px; padding: 0 6px; background: var(--card); font-size: 14px; line-height: 20px;
+               letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  /* a card's state line: the rule in the state colors, Bold 22 px and up */
+  .card .rule { position: absolute; left: 18px; top: 72px; font-weight: 700; font-size: 22px; line-height: 1.15; white-space: nowrap; }
+  .rule .warn { color: var(--warn); } .rule .alert { color: var(--alert); } .rule .ok { color: var(--ok); } .rule .to { color: var(--text-2); padding: 0 10px; }
+
+  /* states */
+  .card.alert { background: var(--alert-fill); border-color: var(--alert); }
+  .card.alert .what { color: var(--text); }
+  .card.warn { background: linear-gradient(var(--warn-tint), var(--warn-tint)), var(--card); border-color: var(--warn); }
+  .card.ok { background: linear-gradient(var(--ok-tint), var(--ok-tint)), var(--card); border-color: var(--ok); }
+  .card.info { background: linear-gradient(var(--info-tint), var(--info-tint)), var(--card); border-color: var(--info); }
+  .word.warn { color: var(--warn); } .word.ok { color: var(--ok); } .word.info { color: var(--info); } .word.alert { color: var(--alert); }
+
+  /* photos: a hairline, or the frame of their state */
+  .photo { position: absolute; box-sizing: border-box; object-fit: cover; outline: 1px solid var(--line); outline-offset: -1px; }
+  .photo.alert { outline: 3px solid var(--alert); outline-offset: -3px; }
+  .photo.warn { outline: 3px solid var(--warn); outline-offset: -3px; }
+  .photo.ok { outline: 3px solid var(--ok); outline-offset: -3px; }
+
+  /* an alert at the desk: the solid red card, a crop of the object, the timer */
+  .desk { height: 102px; padding: 0; }
+  .desk img { position: absolute; left: 6px; top: 6px; width: 120px; height: 86px; object-fit: cover; }
+  .desk .name { left: 142px; top: 14px; font-size: 24px; }
+  .desk .what { left: 142px; top: 54px; font-size: 19px; }
+  .desk .t { position: absolute; right: 16px; top: 9px; font-weight: 800; font-size: 36px; line-height: 1.1;
+             font-feature-settings: "pnum" 1, "lnum" 1, "tnum" 0; }
+
+  .rail { position: absolute; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 14px; line-height: 1;
+          letter-spacing: .14em; text-transform: uppercase; color: var(--info); }
+  .evk { position: absolute; height: 58px; opacity: .9; }
+  svg.wires { position: absolute; inset: 0; width: 1600px; height: 1200px; pointer-events: none; overflow: visible; }
+</style>
+<style>
+  /* this diagram's own: cards whose words wrap, the chip at the foot (as round 5's depth diagram) */
+  .card.tall .name { font-size: 30px; top: 12px; }
+  .card.tall .what { white-space: normal; top: 54px; font-size: 21px; line-height: 1.3; }
+  .card.tall .chip { top: auto; bottom: 14px; left: 18px; right: auto; }
+  .card.tall .rule { top: 140px; font-size: 24px; line-height: 1.4; }
+  .rule .calm { color: var(--text); }
+  /* the outputs: panel 4's state beside each photo, the number the largest thing in its group */
+  .out { position: absolute; }
+  .out .clip { font-size: 21px; color: var(--text-2); }
+  .out .num { font-weight: 800; font-size: 64px; line-height: 1.05; margin-top: 10px; font-feature-settings: "pnum" 1, "lnum" 1, "tnum" 0; }
+  .out .word { font-weight: 700; font-size: 30px; line-height: 1.2; margin-top: 4px; }
+</style>
+</head>
+<body><div class="frame">
+  <h1>How a <span class="key">world model</span> sees</h1>
+  <p class="lede">Two V-JEPA models, one on each NPU core, and four panels drawn on the CPU</p>
+
+  <!-- input: the lounge frame, clean -->
+  <div class="zone" style="left:64px; top:212px; width:312px; height:452px"><h2>Camera or video</h2><p>1080p, MX Brio or a file</p></div>
+  <img class="photo" id="cam" src="diagram-input.jpg" alt="" style="left:82px; top:300px; width:276px; height:207px">
+
+  <!-- the board: the crop feeds both models, one per NPU core; both feed the reader's code -->
+  <div class="zone" style="left:412px; top:212px; width:1124px; height:452px"><h2>Dragonwing IQ-9075</h2><p>LiteRT + QNN delegate</p></div>
+  <div class="card tall" id="crop" style="left:432px; top:392px; width:290px; height:160px"><div class="name">Crop and resize</div>
+    <div class="what" style="width:254px">4:3, then 512x384 and 256x256</div><span class="chip">CPU</span></div>
+  <div class="card tall" id="vitb" style="left:750px; top:300px; width:366px; height:160px"><div class="name">V-JEPA 2.1 ViT-B</div>
+    <div class="what" style="width:330px">Every frame: 768 numbers per 16x16 tile, <span data-num="results/board-rerun-2026-12-24/camera.json#encoder_ms_mean|{:.0f} ms">62 ms</span></div><span class="chip">NPU 0</span></div>
+  <div class="card tall" id="vitl" style="left:750px; top:484px; width:366px; height:160px"><div class="name">V-JEPA 2 ViT-L</div>
+    <div class="what" style="width:330px">Predicts the next moment from 8 frames, <span data-num="results/bench-surprise-nf8c3s2.log~one surprise window .*?: ([0-9.]+)|{:.0f} ms">509 ms</span></div><span class="chip">NPU 1</span></div>
+  <div class="card tall mine" id="mine" style="left:1152px; top:300px; width:364px; height:344px"><span class="tag">Your code</span><div class="name">wm_live.py</div>
+    <div class="what" style="width:328px">Predicted vs actual, colors, drawing, and the meter</div>
+    <div class="rule"><span class="calm">calm under <span data-num="results/thresholds/summary.json#z_hm|+{:.1f}">+2.3</span></span><br><span class="warn">hm? from <span data-num="results/thresholds/summary.json#z_hm|+{:.1f}">+2.3</span></span><br><span class="alert">surprised! from <span data-num="results/thresholds/summary.json#z_wow|+{:.1f}">+5.3</span></span></div><span class="chip">CPU</span></div>
+
+  <!-- output: the board's 2x2 at the same frame of run 3, half a second after the vanish -->
+  <div class="zone" id="panels" style="left:64px; top:700px; width:1472px; height:378px"><h2>Four panels</h2><p>Panel 4 in run 3 of 6, half a second after the vanish. Live from the camera: <span data-num="results/board-rerun-2026-12-24/camera.json#fps_end_to_end|{:.1f} FPS">12.2 FPS</span></p></div>
+  <img class="photo alert" id="edit" src="assets/vanish-edit.jpg" alt="" style="left:84px; top:786px; width:384px; height:276px">
+  <div class="out" style="left:496px; top:786px"><div class="clip">Man vanishes (edit)</div>
+    <div class="num"><span data-num="results/board-live4-lounge-vanish-run3.json#surprise_trace.18.2|{:+.1f}">+16.0</span></div><div class="word alert">surprised!</div></div>
+  <img class="photo warn" id="orig" src="assets/vanish-original.jpg" alt="" style="left:812px; top:786px; width:384px; height:276px">
+  <div class="out" style="left:1224px; top:786px"><div class="clip">Original clip</div>
+    <div class="num"><span data-num="results/board-live4-lounge-original-run3.json#surprise_trace.18.2|{:+.1f}">+4.2</span></div><div class="word warn">hm?</div></div>
+
+  <svg class="wires" viewBox="0 0 1600 1200"></svg>
+</div>
+<script>
+// Arrows from the boxes of the elements they join. wire(from, to, kind, opts):
+//   from / to: "id:side" with side t, r, b, l (the middle of that edge) or "id:side:dx,dy" to shift it;
+//   kind: flow (azure), alert (red), key (copper), quiet (haze); opts.via: the x (for r/l starts)
+//   or y (for t/b starts) of the elbow; opts.head false: no arrowhead; opts.pts: explicit points.
+const svg = document.querySelector("svg.wires"), NS = "http://www.w3.org/2000/svg";
+const COL = { flow: "#1E9EFF", alert: "#F0343A", key: "#EC8A46", quiet: "#6F908A" };
+const frame = document.querySelector(".frame").getBoundingClientRect();
+function pt(spec) {
+  const [id, side, off] = spec.split(":"), b = document.getElementById(id).getBoundingClientRect();
+  const [dx, dy] = off ? off.split(",").map(Number) : [0, 0];
+  const x = { l: b.left, r: b.right, t: (b.left + b.right) / 2, b: (b.left + b.right) / 2 }[side] - frame.left;
+  const y = { t: b.top, b: b.bottom, l: (b.top + b.bottom) / 2, r: (b.top + b.bottom) / 2 }[side] - frame.top;
+  return [x + dx, y + dy, side];
+}
+function wire(from, to, kind = "flow", o = {}) {
+  const w = kind === "alert" || kind === "key" ? 3 : 3, c = COL[kind], gap = 3, head = 12;
+  let pts = o.pts;
+  if (!pts) {
+    const [x1, y1, s1] = pt(from), [x2, y2, s2] = pt(to);
+    if ((s1 === "r" || s1 === "l") && (s2 === "r" || s2 === "l")) {
+      const v = o.via ?? (x1 + x2) / 2;
+      pts = y1 === y2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [v, y1], [v, y2], [x2, y2]];
+    } else if ((s1 === "t" || s1 === "b") && (s2 === "t" || s2 === "b")) {
+      const v = o.via ?? (y1 + y2) / 2;
+      pts = x1 === x2 ? [[x1, y1], [x2, y2]] : [[x1, y1], [x1, v], [x2, v], [x2, y2]];
+    } else if (s1 === "r" || s1 === "l") pts = [[x1, y1], [x2, y1], [x2, y2]];
+    else pts = [[x1, y1], [x1, y2], [x2, y2]];
+  }
+  const n = pts.length, [ax, ay] = pts[n - 2], [bx, by] = pts[n - 1];
+  const len = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / len, uy = (by - ay) / len;
+  const tip = [bx - ux * gap, by - uy * gap], base = [tip[0] - ux * head, tip[1] - uy * head];
+  const line = pts.slice(0, n - 1).concat([o.head === false ? [bx, by] : base]);
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", "M" + line.map((q) => q.join(" ")).join(" L"));
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", c); p.setAttribute("stroke-width", w);
+  svg.appendChild(p);
+  if (o.head !== false) {
+    const h = document.createElementNS(NS, "path"), px = -uy * head * .55, py = ux * head * .55;
+    h.setAttribute("d", `M${tip[0]} ${tip[1]} L${base[0] + px} ${base[1] + py} L${base[0] - px} ${base[1] - py} Z`);
+    h.setAttribute("fill", c);
+    svg.appendChild(h);
+  }
+}
+// the camera into the crop; the crop into both models; both models into the reader's code
+wire("cam:r", "crop:l", "flow", { pts: [[358, 472], [432, 472]] });
+wire("crop:r", "vitb:l", "flow", { via: 736 });
+wire("crop:r", "vitl:l", "flow", { via: 736 });
+wire("vitb:r", "mine:l:0,-92", "flow");
+wire("vitl:r", "mine:l:0,92", "flow");
+// the reader's code draws the four panels
+wire("mine:b", "panels:t", "flow", { pts: [[1334, 644], [1334, 700]] });
+</script>
+</body></html>

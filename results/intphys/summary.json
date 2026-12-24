@@ -1,0 +1,30 @@
+{
+ "O1": {
+  "max": {
+   "quadruplets": "3/10",
+   "quad_acc": 0.3,
+   "pairs": "15/40",
+   "pair_acc": 0.375
+  },
+  "mean": {
+   "quadruplets": "4/10",
+   "quad_acc": 0.4,
+   "pairs": "18/40",
+   "pair_acc": 0.45
+  }
+ },
+ "O1_paper": {
+  "max": {
+   "quadruplets": "4/10",
+   "quad_acc": 0.4,
+   "pairs": "17/40",
+   "pair_acc": 0.425
+  },
+  "mean": {
+   "quadruplets": "7/10",
+   "quad_acc": 0.7,
+   "pairs": "19/40",
+   "pair_acc": 0.475
+  }
+ }
+}

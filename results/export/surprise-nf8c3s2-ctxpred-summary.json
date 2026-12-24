@@ -1,0 +1,26 @@
+{
+ "variant": "nf8c3s2",
+ "graph": "ctxpred",
+ "runtime": "tflite",
+ "file": "models/vjepa2_vitl_ctxpred_nf8c3s2_float.tflite",
+ "file_mb": 1458.8673057556152,
+ "compile_job": "jp4732eqp",
+ "profile_job": "jp21eqqx5",
+ "inference_job": "jpylmkkr5",
+ "farm_ms": 190.359,
+ "peak_mem_mb": 750.05078125,
+ "layers_by_unit": {
+  "NPU": 1798
+ },
+ "out_shape": [
+  1,
+  256,
+  1024
+ ],
+ "farm_vs_pytorch": {
+  "max_abs": 0.30383193492889404,
+  "ref_abs_max": 9.228039741516113,
+  "cos_mean": 0.9994639198059391,
+  "cos_min": 0.9976775092930813
+ }
+}

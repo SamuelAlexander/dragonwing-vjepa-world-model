@@ -1,0 +1,102 @@
+{
+ "desk": {
+  "control": "desk",
+  "windows": 118,
+  "nf": 16,
+  "stride": 2,
+  "seconds": 20.8,
+  "max_z": 2.4,
+  "max_z_window_end_frame": 438,
+  "max_z_seconds": 18.25,
+  "top2_z_and_end_frame": [
+   [
+    2.4,
+    438
+   ],
+   [
+    1.8,
+    442
+   ]
+  ]
+ },
+ "basketball": {
+  "control": "basketball",
+  "windows": 71,
+  "nf": 16,
+  "stride": 2,
+  "seconds": 12.4,
+  "max_z": 1.8,
+  "max_z_window_end_frame": 50,
+  "max_z_seconds": 2.0,
+  "top2_z_and_end_frame": [
+   [
+    1.8,
+    50
+   ],
+   [
+    1.7,
+    34
+   ]
+  ]
+ },
+ "desk_cut": {
+  "control": "desk_cut",
+  "windows": 30,
+  "nf": 16,
+  "stride": 2,
+  "seconds": 6.1,
+  "max_z": 18.0,
+  "max_z_window_end_frame": 90,
+  "max_z_seconds": 3.75,
+  "top2_z_and_end_frame": [
+   [
+    18.0,
+    90
+   ],
+   [
+    14.1,
+    86
+   ]
+  ]
+ },
+ "lounge_original": {
+  "control": "lounge_original",
+  "windows": 38,
+  "nf": 16,
+  "stride": 2,
+  "seconds": 7.5,
+  "max_z": 8.9,
+  "max_z_window_end_frame": 70,
+  "max_z_seconds": 2.92,
+  "top2_z_and_end_frame": [
+   [
+    8.9,
+    70
+   ],
+   [
+    5.6,
+    74
+   ]
+  ]
+ },
+ "lounge_vanish": {
+  "control": "lounge_original",
+  "windows": 38,
+  "nf": 16,
+  "stride": 2,
+  "seconds": 7.5,
+  "max_z": 15.6,
+  "max_z_window_end_frame": 98,
+  "max_z_seconds": 4.08,
+  "top2_z_and_end_frame": [
+   [
+    15.6,
+    98
+   ],
+   [
+    9.3,
+    70
+   ]
+  ]
+ }
+}

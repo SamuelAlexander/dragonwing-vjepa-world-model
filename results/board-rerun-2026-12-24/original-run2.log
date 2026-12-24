@@ -1,0 +1,19 @@
+meter thresholds from results/thresholds/summary.json: hm? 2.3, surprised! 5.3
+loaded in 2.2 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 13: 12.9 FPS, encoder 61.7 ms, draw 49 ms
+frame 16: 1.9 FPS, encoder 62.0 ms, draw 51 ms, surprise 501 ms/window
+frame 30: 13.4 FPS, encoder 61.3 ms, draw 58 ms, surprise 503 ms/window
+frame 44: 13.8 FPS, encoder 61.2 ms, draw 57 ms, surprise 507 ms/window
+frame 58: 13.5 FPS, encoder 61.4 ms, draw 58 ms, surprise 503 ms/window
+frame 71: 12.2 FPS, encoder 61.5 ms, draw 66 ms, surprise 501 ms/window
+frame 83: 11.7 FPS, encoder 62.1 ms, draw 67 ms, surprise 500 ms/window
+frame 95: 11.8 FPS, encoder 62.0 ms, draw 67 ms, surprise 500 ms/window
+frame 107: 11.9 FPS, encoder 61.6 ms, draw 66 ms, surprise 500 ms/window
+frame 120: 12.1 FPS, encoder 61.7 ms, draw 66 ms, surprise 499 ms/window
+frame 133: 12.2 FPS, encoder 61.7 ms, draw 66 ms, surprise 499 ms/window
+frame 146: 12.3 FPS, encoder 62.0 ms, draw 66 ms, surprise 499 ms/window
+frame 159: 12.2 FPS, encoder 61.8 ms, draw 66 ms, surprise 499 ms/window
+frame 172: 12.2 FPS, encoder 61.6 ms, draw 66 ms, surprise 499 ms/window
+{"source": "test-data/lounge-original.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 63.9, "encoder_ms_mean": 61.99, "encoder_ms_p50": 61.62, "draw_ms_p50": 65.4, "loop_ms_p50": 80.2, "fps_end_to_end": 12.46, "surprise_ms_p50": 498.0}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

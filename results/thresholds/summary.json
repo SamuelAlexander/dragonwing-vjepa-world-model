@@ -1,0 +1,88 @@
+{
+ "rule": "hm = 95th percentile, surprised = 99th percentile of every scored window on untouched clips",
+ "windows": 1066,
+ "clips": 9,
+ "p50": -0.04,
+ "p95": 2.29,
+ "p99": 5.27,
+ "max": 13.04,
+ "z_hm": 2.3,
+ "z_wow": 5.3,
+ "per_clip": {
+  "basketball": {
+   "frames": 311,
+   "windows": 49,
+   "max_z": 2.11,
+   "p95": 0.77,
+   "fps_end_to_end": 10.86,
+   "surprise_ms_p50": 502.0
+  },
+  "desk": {
+   "frames": 722,
+   "windows": 129,
+   "max_z": 6.41,
+   "p95": 2.03,
+   "fps_end_to_end": 10.51,
+   "surprise_ms_p50": 502.0
+  },
+  "pexels_13067503": {
+   "frames": 753,
+   "windows": 132,
+   "max_z": 4.47,
+   "p95": 2.05,
+   "fps_end_to_end": 10.71,
+   "surprise_ms_p50": 502.0
+  },
+  "pexels_14936152": {
+   "frames": 380,
+   "windows": 62,
+   "max_z": 13.04,
+   "p95": 10.39,
+   "fps_end_to_end": 10.67,
+   "surprise_ms_p50": 501.0
+  },
+  "pexels_14936153": {
+   "frames": 723,
+   "windows": 125,
+   "max_z": 3.65,
+   "p95": 2.4,
+   "fps_end_to_end": 10.79,
+   "surprise_ms_p50": 502.0
+  },
+  "pexels_17330545": {
+   "frames": 902,
+   "windows": 160,
+   "max_z": 7.9,
+   "p95": 3.65,
+   "fps_end_to_end": 10.73,
+   "surprise_ms_p50": 501.0
+  },
+  "pexels_27778672": {
+   "frames": 697,
+   "windows": 122,
+   "max_z": 4.26,
+   "p95": 2.21,
+   "fps_end_to_end": 10.7,
+   "surprise_ms_p50": 501.0
+  },
+  "pexels_36034603": {
+   "frames": 734,
+   "windows": 127,
+   "max_z": 2.97,
+   "p95": 1.31,
+   "fps_end_to_end": 10.82,
+   "surprise_ms_p50": 502.0
+  },
+  "pexels_4473912": {
+   "frames": 902,
+   "windows": 160,
+   "max_z": 2.3,
+   "p95": 1.63,
+   "fps_end_to_end": 10.67,
+   "surprise_ms_p50": 501.0
+  }
+ },
+ "windows_at_or_over_surprised": 11,
+ "running_seconds": 572,
+ "seconds_per_surprised_window": 52
+}

@@ -1,0 +1,32 @@
+{
+ "variant": "nf8c3s2",
+ "graph": "target",
+ "runtime": "tflite",
+ "file": "models/vjepa2_vitl_target_nf8c3s2_float.tflite",
+ "file_mb": 1359.6295433044434,
+ "compile_job": "j5m78l9y5",
+ "profile_job": "jgz6nqvo5",
+ "inference_job": "jgn4nllvp",
+ "farm_ms": 210.255,
+ "peak_mem_mb": 705.05859375,
+ "layers_by_unit": {
+  "NPU": 1205
+ },
+ "out_shape": [
+  1,
+  256,
+  1024
+ ],
+ "farm_vs_pytorch": {
+  "max_abs": 3.665040969848633,
+  "ref_abs_max": 14.088160514831543,
+  "cos_mean": 0.9922571399424709,
+  "cos_min": 0.7933206867143746
+ },
+ "surprise_farm_vs_pytorch": {
+  "mean_farm": 0.5589461922645569,
+  "mean_pytorch": 0.5596814751625061,
+  "max_abs_tile": 0.06492632627487183,
+  "corr_tiles": 0.9898928250506643
+ }
+}

@@ -1,0 +1,67 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# internal working files, never published
+SHOTLIST.md
+project-hub.md
+NOTES.md
+HANDOFF.md
+AGENTS.md
+CLAUDE.md
+PLAN.md
+
+# Meta's checkpoints (1.66-5.15 GB) and their repo: downloaded, not committed
+models/*.pt
+third_party/
+
+# intermediates: regenerable from the scripts, and large
+*.onnx
+cache/
+
+# raw camera footage (large; readers use their own webcam or clip)
+test-data/*.mov
+test-data/*.mkv
+models/*.tflite
+models/*.bin
+# renders: the mp4s are big; keep the jpg stills
+results/look-preview/*.mp4
+results/look-test/*.mp4
+test-data/*.mp4
+results/explainer/*.mp4
+results/export/*.npy
+media/*.mp4
+results/board-*.mp4
+results/board-live4-*.mp4
+test-data/*.txt
+
+# launch kit and its media: local only (videos ship on YouTube and in the release)
+media/launch/
+media/thumbs/
+media/clips/
+media/*.png
+media/*.json
+media/*.md
+
+# release staging (scripts/stage_release.sh)
+dist/
+models/*.ARCHIVED.txt
+.local.env
+test-data/intphys
+results/review-*
+media/later/
+media/brand.json
+results/look-preview/desk-*
+results/my-camera/
+results/v4/
+
+# early look tests, contact stills and working notes: superseded, kept on the author's disk
+results/look-test/
+results/explainer/*.jpg
+results/research/
+images/hero.jpg
+images/logo/pattern-tile.*
+media/*.gif
+images/panel-find.jpg
+images/panel-meaning.jpg

@@ -1,0 +1,16 @@
+loaded in 0.4 s; first invoke 64 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 14: 13.7 FPS, encoder 62.2 ms, draw 48 ms
+frame 16: 1.4 FPS, encoder 61.3 ms, draw 706 ms
+frame 32: 15.2 FPS, encoder 60.9 ms, draw 55 ms
+frame 47: 15.0 FPS, encoder 60.9 ms, draw 54 ms
+frame 62: 14.1 FPS, encoder 60.9 ms, draw 54 ms
+frame 77: 14.1 FPS, encoder 61.0 ms, draw 55 ms
+frame 92: 14.0 FPS, encoder 61.1 ms, draw 55 ms
+frame 107: 14.3 FPS, encoder 61.2 ms, draw 55 ms
+frame 122: 14.3 FPS, encoder 61.0 ms, draw 56 ms
+frame 137: 14.3 FPS, encoder 61.1 ms, draw 55 ms
+frame 152: 14.4 FPS, encoder 61.1 ms, draw 56 ms
+frame 167: 14.3 FPS, encoder 61.1 ms, draw 55 ms
+{"source": "test-data/lounge-vanish.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 64.2, "encoder_ms_mean": 61.17, "encoder_ms_p50": 61.06, "draw_ms_p50": 55.0, "loop_ms_p50": 69.2, "fps_end_to_end": 14.44, "surprise_ms_p50": null}
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+/prj/qct/webtech_scratch20/mlg_user_admin/qaisw_source_repo/rel/qairt-2.46.0/release/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc

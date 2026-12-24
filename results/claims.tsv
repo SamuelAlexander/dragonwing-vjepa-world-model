@@ -1,0 +1,65 @@
+id	claim	kind	source	match	how
+time	3 hours	estimate	-	-	downloads (6.8 GB of checkpoints) plus AI Hub compile queues, from this build on 2026-12-10
+vanish_s	3.8 seconds	derived	-	-	(292 - 200) / 24 fps: make_vanish.py --at 292 --start 200 on a 24 fps clip
+walkin_s	2.9 seconds	measured	results/surprise-summary.json	"max_z_seconds": 2.92	surprise_summary.py, lounge_original peak window
+nf16	16 frames	config	scripts/wm_extract.py	S, NF, CTX = 256, 16, 6	Mac surprise window
+nf16_s	1.3 seconds	derived	-	-	16 frames at stride 2 span 31 frames = 1.29 s at 24 fps
+desk_s	21 seconds	measured	results/surprise-summary.json	"seconds": 20.8	surprise_summary.py, desk clip length
+nf8	8 frames	config	scripts/export_surprise.py	p.add_argument("--nf", type=int, default=8)	board surprise window
+nf8_s	0.6 seconds	derived	-	-	8 frames at stride 2 span 15 frames = 0.63 s at 24 fps
+sur_ms	509 ms	measured	results/bench-surprise-nf8c3s2.log	one surprise window (target + ctxpred): 508.6 ms	bench_surprise.py --core 1 --perf burst --runs 20
+ip_appear	0.635	measured	results/intphys/run-O1-n10.log	I max 0.6349	intphys_eval.py --blocks O1 --n 10, scene 07
+ip_edge	0.620	measured	results/intphys/run-O1-n10.log	P max 0.6204	intphys_eval.py --blocks O1 --n 10, scene 07
+ip_flat	0.557	measured	results/intphys/run-O1-n10.log	P max 0.5569	intphys_eval.py --blocks O1 --n 10, scene 07
+ip_q1	4 of 10	measured	results/intphys/summary.json	"quadruplets": "4/10"	O1, mean aggregation, panel 4 settings
+ip_p1	18 of 40	measured	results/intphys/summary.json	"pairs": "18/40"	O1, mean aggregation, panel 4 settings
+ip_q2	7 of 10	measured	results/intphys/summary.json	"quadruplets": "7/10"	O1_paper, mean aggregation
+ip_p2	19 of 40	measured	results/intphys/summary.json	"pairs": "19/40"	O1_paper, mean aggregation
+ck_b	1.7 GB	external	https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitb_dist_vitG_384.pt	1664223428 bytes	downloaded 2026-11-26
+ck_l	5.1 GB	external	https://dl.fbaipublicfiles.com/vjepa2/vitl.pt	5127726842 bytes	downloaded 2026-11-26
+clip_s	7.5 seconds	measured	results/surprise-summary.json	"seconds": 7.5	180 frames at 24 fps
+cos	0.9997	measured	results/export/summary-512x384.json	"cos_mean": 0.99972786500722	export_vitb.py check, AI Hub QCS9075
+cosmin	0.996	measured	results/export/summary-512x384.json	"cos_min": 0.9962524020321366	export_vitb.py check, AI Hub QCS9075
+farm512	46 ms	measured	results/export/summary-512x384.json	"farm_ms": 46.065	AI Hub profile, relative only
+farm384	24 ms	measured	results/export/summary-384x288.json	"farm_ms": 24.374	AI Hub profile, relative only
+ctx6	6 frames	derived	-	-	export_surprise.py --ctx 3 context tubelets x 2 frames each
+mb_b	404 MB	derived	-	-	404106756 bytes / 1e6 (results/export/model-sizes.log, ls -l models/*.tflite)
+mb_t	1.4 GB	derived	-	-	1425674908 bytes / 1e9 (results/export/model-sizes.log)
+mb_c	1.5 GB	derived	-	-	1529733244 bytes / 1e9 (results/export/model-sizes.log)
+thr8	8 CPU threads	config	scripts/bench.py	num_threads=8	CPU baseline
+x12	12 times	derived	-	-	765.14 / 62.86 = 12.2 (bench_log.csv, cpu8 vs npu-burst)
+first	23 s	derived	-	-	22930 ms first invoke, npu-burst 512x384 (results/bench_log.csv) / 1000
+fps3	14.4 FPS	measured	results/board-rerun-2026-12-24/panels3-file.json	"fps_end_to_end": 14.44	scripts/board_rerun.sh, panels 1 to 3, file
+enc61	61 ms	measured	results/board-rerun-2026-12-24/panels3-file.json	"encoder_ms_mean": 61.17	scripts/board_rerun.sh, panels 1 to 3, file, mean
+draw55	55 ms	measured	results/board-rerun-2026-12-24/panels3-file.json	"draw_ms_p50": 55.0	scripts/board_rerun.sh, panels 1 to 3, file
+fps4a	12.5 FPS	measured	results/board-rerun-2026-12-24/original-run1.json	"fps_end_to_end": 12.46	scripts/board_rerun.sh, all four panels, the slowest of six file runs
+fps4b	12.7 FPS	measured	results/board-rerun-2026-12-24/vanish-run2.json	"fps_end_to_end": 12.69	scripts/board_rerun.sh, all four panels, the fastest of six file runs
+fps4c	12.2 FPS	measured	results/board-rerun-2026-12-24/camera.json	"fps_end_to_end": 12.24	scripts/board_rerun.sh, all four panels, MX Brio
+draw10	10 ms	derived	-	-	65.1 - 55.0 draw_ms_p50, four panels vs three (results/board-rerun-2026-12-24/vanish-run1.json, panels3-file.json)
+load3	3 seconds	measured	results/board-live4-lounge-vanish-run2.log	loaded in 3.2 s	second start with cache/qnn
+runs50	50 timed runs	config	scripts/bench.py	default=50	bench.py --runs default
+b765	765 ms	measured	results/bench_log.csv	cpu8,,765.14	bench.py
+b878	87.8 ms	measured	results/bench_log.csv	npu-default,0,87.84	bench.py
+b629	62.9 ms	measured	results/bench_log.csv	npu-burst,0,62.86	bench.py
+b285	28.5 ms	measured	results/bench_log.csv	npu-burst,0,28.49	bench.py --size 384x288
+runs20	20 runs	measured	results/bench-surprise-nf8c3s2.log	runs=20	bench_surprise.py
+corr	0.990	measured	results/bench-surprise-nf8c3s2-check.log	tile correlation 0.9902	bench_surprise.py on the board
+disk	20 GB	estimate	-	-	checkpoints 6.8 GB + compiled models 3.8 GB + PyTorch environment + clips, with headroom
+mb_b384	402 MB	derived	-	-	402042372 bytes / 1e6 (results/export/model-sizes.log)
+lounge16	16-second	derived	-	-	ffprobe duration of pexels_14936152.mp4: 15.85 s
+vid46	46 s	derived	-	-	ffprobe duration of media/vjepa-world-model.mp4 (and the 4:5 and vertical cuts)
+tdl	1 hour	estimate	-	-	fetch_models.sh (3.4 GB), cutting the clip, board setup and the runs in Step 3; not timed end to end
+disk5	5 GB	estimate	-	-	compiled models 3.4 GB + clip + environment, with headroom
+mb3	3.4 GB	derived	-	-	(404106756 + 1425674908 + 1529733244) bytes / 1e9 = 3.36 (results/export/model-sizes.log)
+ctx12	12 frames	derived	-	-	CTX = 6 tubelets of 2 frames: the first 12 of the 16-frame window (scripts/intphys_eval.py, scripts/wm_extract.py)
+disk_board	6 GB	derived	-	-	(404106756 + 1425674908 + 1529733244 + 1700255892 + 273465969) bytes / 1e9 = 5.33, rounded up for the code and recordings (results/board-disk-2026-12-24.log)
+disk_qnn	1.7 GB	derived	-	-	1700255892 bytes / 1e9: du -sb cache/qnn on the board after the four-panel runs (results/board-disk-2026-12-24.log)
+disk_venv	0.3 GB	derived	-	-	273465969 bytes / 1e9: du -sb venv on the board, requirements-board.txt (results/board-disk-2026-12-24.log)
+fps3c	13.2 FPS	measured	results/board-rerun-2026-12-24/panels3-camera.json	"fps_end_to_end": 13.22	scripts/board_rerun.sh, panels 1 to 3, MX Brio
+enc62	62 ms	measured	results/board-rerun-2026-12-24/camera.json	"encoder_ms_mean": 61.95	scripts/board_rerun.sh, all four panels, MX Brio, mean (the diagram, the video and the launch kit)
+fps10	10 FPS	measured	results/board-live4-lounge-vanish-run3.json	"fps_end_to_end": 10.13	wm_live.py on 2026-12-10, the recording in the GIFs
+loop82	82 ms	measured	results/board-rerun-2026-12-24/camera.json	"loop_ms_p50": 81.7	scripts/board_rerun.sh, all four panels, MX Brio, median
+work129	129 ms	derived	-	-	61.95 encoder_ms_mean + 67.2 draw_ms_p50 (results/board-rerun-2026-12-24/camera.json)
+cut17	1.7 s	derived	-	-	41 frames removed (1990 to 2030) at 24 fps = 1.71 s, scripts/wm_render.py --cut 1990,2030
+sur499	499 ms	measured	results/board-rerun-2026-12-24/camera.json	"surprise_ms_p50": 499	scripts/board_rerun.sh, all four panels, MX Brio, median
+fps97	9.7 FPS	measured	results/board-live4-brio-grid.json	"fps_end_to_end": 9.66	wm_live.py on 2026-12-10, the webcam recording in clip-live.gif

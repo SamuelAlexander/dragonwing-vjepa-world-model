@@ -1,0 +1,18 @@
+# Pictures check-brand skips: none of these is published on its own.
+# The logo files themselves.
+images/logo/
+# The unmarked lounge frame the how-it-works diagram embeds (the diagram carries the mark).
+images/hackster/diagram-input.jpg
+# Photo crops the thumbnail template takes (each thumbnail carries the mark).
+media/thumbs/p-*.png
+# The bare ground the how-it-works diagram is drawn on (the diagram carries the mark).
+images/hackster/assets/
+# The meaning map shown large: its blues are the model's own PCA colors, not the old brand
+# blue, so only that rule is waived; the mark and every other rule are still checked.
+media/thumbnail.png  rule:v1-blue  # the PCA meaning map's own colors
+media/social-preview.png  rule:v1-blue  # the PCA meaning map's own colors
+media/thumbs/thumb-02.png  rule:v1-blue  # the PCA meaning map's own colors
+media/thumbs/thumb-07.png  rule:v1-blue  # the PCA meaning map's own colors
+images/clip-panels.gif  rule:v1-blue  # the PCA meaning map's own colors
+media/clip-panels.mp4  rule:v1-blue  # the PCA meaning map's own colors
+images/clip-calm.gif  rule:state-fill  # yellow uniforms in the footage

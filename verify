@@ -1,0 +1,65 @@
+#!/bin/bash
+# The project's definition of done, run from the repo root: ./verify [--board]
+#   1. every script compiles
+#   2. the explainer draws a grid from cached features (no PyTorch needed)
+#   3. the README passes check-prose
+#   4. with --board: the encoder on the IQ-9075's NPU still matches PyTorch (cos > 0.99)
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -f .local.env ] && . ./.local.env   # optional, untracked: PY=... for a Python other than venv/
+PY=${PY:-venv/bin/python}
+BOARD=${BOARD:-iq9075}                # the board's SSH name, for --board
+fail() { echo "FAIL: $*"; exit 1; }
+# check-prose, check-claims and check-brand are the author's own tools: skipped where not installed
+have() { command -v "$1" >/dev/null || { echo "skip: $1 is not installed"; return 1; }; }
+
+echo "== 1. scripts compile"
+$PY -I -m py_compile scripts/*.py || fail "a script does not compile"
+
+echo "== 2. explainer draws from cached features"
+if ls cache/*_feat.npz >/dev/null 2>&1; then
+  $PY -I - <<'EOF' || fail "explainer"
+import glob, sys
+sys.path.insert(0, "scripts")
+import numpy as np, wm_draw as wd
+f = np.load(sorted(glob.glob("cache/*_feat.npz"))[0])["feats"][:20].astype(np.float32)
+T, gh, gw, _ = f.shape
+ex = wd.Explainer(gw, gh, 25.0)
+frame = np.full((gh * 45, gw * 45, 3), 128, np.uint8)
+for t in range(T):
+    ex.update(frame, f[t], (np.zeros((16, 16)), 0.0))
+img = ex.grid("verify")
+assert img.shape == (1080, 1440, 3), img.shape
+assert ex.color is not None, "meaning map never fitted"
+print("grid", img.shape, "ok")
+EOF
+else
+  echo "skip: no cached features (run scripts/wm_extract.py first)"
+fi
+
+echo "== 3. check-prose README.md"
+if have check-prose; then check-prose README.md || fail "check-prose"; fi
+
+echo "== 3b. every README number traces to results/claims.tsv"
+if have check-claims; then check-claims || fail "check-claims"; fi
+
+echo "== 3b2. the Hackster diagram's numbers match results/"
+python3 -I scripts/fill_numbers.py images/hackster/how-this-works.html --check || fail "diagram numbers (run scripts/hackster_pngs.sh)"
+
+echo "== 3c. every published picture carries the mark and keeps the v4 rules (check-brand --strict)"
+# .brandignore lists the files skipped and the per-file rule waivers, each with its reason
+if have check-brand; then
+  check-brand --strict images media > /tmp/verify_brand.txt || { grep -E "^(MISSING|FLAG)" /tmp/verify_brand.txt; tail -3 /tmp/verify_brand.txt; fail "check-brand"; }
+  tail -1 /tmp/verify_brand.txt
+fi
+
+if [[ "${1:-}" == "--board" ]]; then
+  echo "== 4. NPU vs PyTorch on the board"
+  rsync -a --exclude models/'*.pt' --exclude cache --exclude test-data --exclude third_party --exclude venv \
+    --exclude dist --exclude media --exclude .git --exclude 'results/*.mp4' --exclude 'results/*/*.mp4' \
+    ./ "$BOARD":projects/dragonwing-vjepa-world-model/
+  ssh "$BOARD" 'cd projects/dragonwing-vjepa-world-model && venv/bin/python scripts/bench.py --configs npu-burst --runs 10 --csv /tmp/verify_bench.csv' \
+    | tee /dev/stderr | awk '/cos/ {split($0,a,"cos "); if (a[2]+0 < 0.99) bad=1} END {exit bad}' \
+    || fail "NPU output drifted from PyTorch"
+fi
+echo "verify: all green"

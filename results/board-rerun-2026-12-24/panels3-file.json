@@ -1,0 +1,17 @@
+{
+ "source": "test-data/lounge-vanish.mp4",
+ "backend": "tflite",
+ "core": "0",
+ "perf": "burst",
+ "model": "vjepa21_vitb_img_512x384_float.tflite",
+ "tiles": "32x24",
+ "frames": 180,
+ "first_invoke_ms": 64.2,
+ "encoder_ms_mean": 61.17,
+ "encoder_ms_p50": 61.06,
+ "draw_ms_p50": 55.0,
+ "loop_ms_p50": 69.2,
+ "fps_end_to_end": 14.44,
+ "surprise_ms_p50": null,
+ "surprise_trace": null
+}

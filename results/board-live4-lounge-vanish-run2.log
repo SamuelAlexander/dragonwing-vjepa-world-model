@@ -1,0 +1,19 @@
+loaded in 3.2 s; first invoke 66 ms; 32x24 tiles; backend tflite, core 0, perf burst
+frame 11: 10.8 FPS, encoder 61.7 ms, draw 69 ms
+frame 16: 2.8 FPS, encoder 62.3 ms, draw 71 ms, surprise 467 ms/window
+frame 27: 10.7 FPS, encoder 62.7 ms, draw 77 ms, surprise 467 ms/window
+frame 38: 11.0 FPS, encoder 63.4 ms, draw 75 ms, surprise 465 ms/window
+frame 49: 10.8 FPS, encoder 66.3 ms, draw 77 ms, surprise 463 ms/window
+frame 59: 9.9 FPS, encoder 61.7 ms, draw 86 ms, surprise 463 ms/window
+frame 69: 9.9 FPS, encoder 61.7 ms, draw 86 ms, surprise 462 ms/window
+frame 79: 9.9 FPS, encoder 61.8 ms, draw 84 ms, surprise 461 ms/window
+frame 89: 9.8 FPS, encoder 61.7 ms, draw 84 ms, surprise 461 ms/window
+frame 99: 9.9 FPS, encoder 61.7 ms, draw 85 ms, surprise 460 ms/window
+frame 110: 10.1 FPS, encoder 61.6 ms, draw 84 ms, surprise 460 ms/window
+frame 121: 10.0 FPS, encoder 61.7 ms, draw 85 ms, surprise 460 ms/window
+frame 132: 10.2 FPS, encoder 61.6 ms, draw 84 ms, surprise 460 ms/window
+frame 143: 10.1 FPS, encoder 61.7 ms, draw 84 ms, surprise 459 ms/window
+frame 154: 10.0 FPS, encoder 61.7 ms, draw 84 ms, surprise 459 ms/window
+frame 165: 10.2 FPS, encoder 61.7 ms, draw 84 ms, surprise 459 ms/window
+frame 176: 10.2 FPS, encoder 61.6 ms, draw 84 ms, surprise 460 ms/window
+{"source": "test-data/lounge-vanish.mp4", "backend": "tflite", "core": "0", "perf": "burst", "model": "vjepa21_vitb_img_512x384_float.tflite", "tiles": "32x24", "frames": 180, "first_invoke_ms": 65.7, "encoder_ms_mean": 62.33, "encoder_ms_p50": 61.73, "draw_ms_p50": 83.8, "loop_ms_p50": 98.0, "fps_end_to_end": 10.21, "surprise_ms_p50": 460.0}
