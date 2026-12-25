@@ -196,7 +196,7 @@ PICK_FIND = (60, (0.672, 0.70))     # the back of the yellow number 34
 def clip_find(a):
     src = Cached("basketball", a.video, a.start)
     t0, xy = PICK_FIND
-    one = ("Pick one tile on a jersey", f"The model describes this tile with {src.dim} numbers.", "one tile")
+    one = ("Pick a tile on a jersey", f"The model describes this tile with {src.dim} numbers.", "a tile")
     rest = ("The other players light up", "Every tile with similar numbers glows, on both teams, "
             "while they run.", "light up")
 

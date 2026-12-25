@@ -104,7 +104,7 @@ def thresholds(out):
         ax.tick_params(axis="x", labelsize=px(29))
 
     C.chart(out, "Ordinary footage is mostly calm",
-            f'Each dot is one scored window, {total:,} from {WORDS[len(rows)]} untouched clips. Of the {sum(over.values())} that '
+            f'Each dot is a scored window, {total:,} from {WORDS[len(rows)]} untouched clips. Of the {sum(over.values())} that '
             f'reach "surprised!", {WORDS[over[walk]]} are a man walking by close to the camera.',
             ["IQ-9075 board runs", "thresholds: these windows' 95th and 99th percentiles"], plot,
             left=270, bottom=52, right=4, top=8, top_pad=24, seed=SEED)
@@ -226,7 +226,7 @@ def two_graphs(out, variant="nf8c3s2"):
     img = L.ground((W, H), "low", seed=SEED)
     d = ImageDraw.Draw(img)
     L._chart_head(d, W, H, m, None, ["Panel 4 compares a prediction with what came"],
-                  f"One real window: {nf} frames of the edited lounge clip. The man is gone from the {ORDINAL[gone + 1]} on.", p)
+                  f"A real window: {nf} frames of the edited lounge clip. The man is gone from the {ORDINAL[gone + 1]} on.", p)
     hair_y, fy = L._chart_foot(d, W, H, m, ["PyTorch outputs", "V-JEPA 2 ViT-L", "Pexels airport lounge clip"], p)
     side, gap, split = 160, 12, 72
     X = [m + i * (side + gap) + (split - gap if i >= read else 0) for i in range(nf)]
@@ -361,7 +361,7 @@ def live(out):
         for x, y, ms, va in ((t + enc / 2, -tall / 2 - 0.06, enc, "bottom"), (t + enc + draw / 2, 1 + tall / 2 + 0.06, draw, "top")):
             ax.text(x, y, f"{ms:.0f} ms", fontsize=px(32), fontweight="bold", color=hexc(T.ACCENT), ha="center", va=va, zorder=5)
         for i in range(int(span / sur) + 1):
-            box(2, i * sur, sur, f"one window, {sur:.0f} ms")
+            box(2, i * sur, sur, f"{sur:.0f} ms per window")
         for lane, (who, what) in enumerate((("NPU core 0", "encodes"), ("CPU", "draws"), ("NPU core 1", "surprise"))):
             ax.annotate(who, (0, lane), xytext=(px(-24), px(3)), textcoords="offset points", fontsize=px(32), fontweight="bold",
                         color=hexc(T.TEXT), ha="right", va="bottom", annotation_clip=False)
@@ -371,7 +371,7 @@ def live(out):
         ax.set_xticks([0, span / 2, span], ["0", "0.5 s", "1 s"])
         ax.tick_params(axis="x", labelsize=px(29))
 
-    C.chart(out, None, "While one NPU core encodes a frame, the CPU draws an earlier one. The other core "
+    C.chart(out, None, "While NPU core 0 encodes a frame, the CPU draws an earlier frame. NPU core 1 "
             "scores surprise windows. Numbers are frames.",
             ["typical durations, queue waits left out", f"IQ-9075, {d['frames']} frames from an MX Brio"], plot,
             left=225, bottom=52, right=24, top=4, top_pad=22, seed=SEED, key=f"{d['fps_end_to_end']:.1f} FPS",

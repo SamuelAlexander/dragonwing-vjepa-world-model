@@ -132,7 +132,7 @@ Z_HM, Z_WOW, Z_FULL = 4.0, 8.0, 12.0
 
 LENSES = [("Tiles", "The model sees 16x16-pixel tiles, not a picture"),
           ("Meaning map", "Each tile's meaning as color. No labels given"),
-          ("Find it again", "Everything that means the same as one tile"),
+          ("Find it again", "Tiles that mean the same as the picked tile"),
           ("Surprise", "Where the next moment broke its prediction")]
 
 

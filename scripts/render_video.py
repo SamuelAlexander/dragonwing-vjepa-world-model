@@ -119,7 +119,7 @@ CLIPS = [
                         "Each tile becomes 768 numbers. Shown as color, the man, floor and windows separate. "
                         "Nobody labeled them.", "Meaning map")]),
     (O3, 3.0, 4.0, 3, [(0.0, "3  Find it again",
-                        "Pick one tile, and every tile with similar numbers lights up.", "Find it again")]),
+                        "Pick a tile, and every tile with similar numbers lights up.", "Find it again")]),
     (V3, ("hold", HOLD), 4.4, 4, [(0.0, "4  Surprise",
                         "V-JEPA 2 predicts the next moment's numbers. Where it is wrong, the map lights up.", "Surprise")]),
     ("board-live4-brio-grid", 2.2, 5.0, None, [

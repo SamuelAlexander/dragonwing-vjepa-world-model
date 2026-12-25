@@ -39,8 +39,8 @@ flowchart TB
     B --> D[1 Tiles<br/>the 16x16 pixel tiles]
     B --> C[V-JEPA 2.1 ViT-B<br/>NPU core 0]
     C -->|32x24 tiles x 768 numbers| E[2 Meaning map<br/>3 PCA axes as color]
-    C -->|32x24 tiles x 768 numbers| F[3 Find it again<br/>cosine similarity to one tile]
-    B -->|8 frames, every second one,<br/>resized to 256x256| G[V-JEPA 2 ViT-L<br/>encoder + predictor<br/>NPU core 1]
+    C -->|32x24 tiles x 768 numbers| F[3 Find it again<br/>cosine similarity<br/>to the picked tile]
+    B -->|"8 frames<br/>(every second frame),<br/>resized to 256x256"| G[V-JEPA 2 ViT-L<br/>encoder + predictor<br/>NPU core 1]
     G -->|predicted vs actual<br/>embeddings| H[4 Surprise]
 ```
 
@@ -64,7 +64,7 @@ Each tile's 768 numbers are squeezed onto the three directions in which the clip
 
 ### Panel 3: find it again
 
-![Panel 3 on the same game: one tile picked on a player's jersey, and the other players light up as they run (PyTorch on a computer)](images/clip-find.gif)
+![Panel 3 on the same game: a tile picked on a player's jersey, and the other players light up as they run (PyTorch on a computer)](images/clip-find.gif)
 
 Pick one tile and compare its numbers with every other tile's (cosine similarity). The ring follows the best match from frame to frame. Pick a jersey and the other players light up; pick the man in the lounge and the seated passengers do. When he vanishes, the ring loses him and drifts to the nearest thing that means something similar.
 
@@ -169,7 +169,7 @@ On AI Hub all 600 layers land on the NPU, and on AI Hub's own IQ-9075 the compil
 
 Panel 4's model goes the same way, split into two graphs: `target` encodes the whole 8-frame window, `ctxpred` encodes the first 6 frames and predicts the rest. The app compares the two outputs tile by tile:
 
-![The eight frames of one real window. ctxpred reads the first six and predicts the tiles of the last two, target encodes all eight as they came, and the difference per tile is the surprise map before the app subtracts each tile's usual error](images/two-graphs.jpg)
+![The eight frames of a real window. ctxpred reads the first six and predicts the tiles of the last two, target encodes all eight as they came, and the difference per tile is the surprise map before the app subtracts each tile's usual error](images/two-graphs.jpg)
 
 Compile both:
 
@@ -282,7 +282,7 @@ All on the IQ-9075, CPU governor on `performance`, 50 timed runs after 5 warm-up
 | V-JEPA 2.1 ViT-B encoder | 512x384, 32x24 tiles | NPU, default clock | 87.8 ms |
 | V-JEPA 2.1 ViT-B encoder | 512x384, 32x24 tiles | NPU, `htp_performance_mode "1"` | 62.9 ms |
 | V-JEPA 2.1 ViT-B encoder | 384x288, 24x18 tiles | NPU, `htp_performance_mode "1"` | 28.5 ms |
-| Surprise, one window (V-JEPA 2 ViT-L, 8 frames) | 256x256 | NPU core 1, `htp_performance_mode "1"`, 20 runs | 509 ms |
+| Surprise, per window (V-JEPA 2 ViT-L, 8 frames) | 256x256 | NPU core 1, `htp_performance_mode "1"`, 20 runs | 509 ms |
 | Live explainer, panels 1 to 3, end to end (a 180-frame file, a 200-frame camera run) | 1080p file / MX Brio | NPU core 0 and CPU | 14.4 / 13.2 FPS |
 | Live explainer, all four panels, end to end (six runs of a 180-frame file, a 250-frame camera run) | 1080p file / MX Brio | NPU cores 0 and 1, and CPU | 12.5 to 12.7 / 12.2 FPS |
 
