@@ -36,8 +36,8 @@ EVENT = 92                # the first frame of lounge-vanish.mp4 without the man
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
 ORDINAL = {4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh"}
 CLIPS = {                 # what each clip in results/thresholds shows
-    "basketball": "Basketball game", "desk": "Desk", "pexels_14936152": "Airport lounge",
-    "pexels_13067503": "Train station", "pexels_14936153": "Airport seating",
+    "basketball": "Basketball game", "desk": "Desk", "pexels_14936152": "Waiting hall",
+    "pexels_13067503": "Train station", "pexels_14936153": "Hall seating",
     "pexels_17330545": "Station street", "pexels_27778672": "Security line",
     "pexels_36034603": "White plaza", "pexels_4473912": "Shop counter",
 }
@@ -227,7 +227,7 @@ def two_graphs(out, variant="nf8c3s2"):
     d = ImageDraw.Draw(img)
     L._chart_head(d, W, H, m, None, ["Panel 4 compares a prediction with what came"],
                   f"A real window: {nf} frames of the edited lounge clip. The man is gone from the {ORDINAL[gone + 1]} on.", p)
-    hair_y, fy = L._chart_foot(d, W, H, m, ["PyTorch outputs", "V-JEPA 2 ViT-L", "Pexels airport lounge clip"], p)
+    hair_y, fy = L._chart_foot(d, W, H, m, ["PyTorch outputs", "V-JEPA 2 ViT-L", "Pexels waiting hall clip"], p)
     side, gap, split = 160, 12, 72
     X = [m + i * (side + gap) + (split - gap if i >= read else 0) for i in range(nf)]
     frames = [Image.fromarray(f.clip(0, 255).astype(np.uint8)[..., ::-1]).resize((side, side), Image.LANCZOS) for f in arr["window"]]

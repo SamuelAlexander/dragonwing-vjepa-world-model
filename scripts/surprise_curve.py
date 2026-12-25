@@ -109,7 +109,7 @@ def plot(fig, axes):
 title = args.title.format(peak=iz[k])
 C.chart(args.out, title,
         f'Behind each line, the computer\'s meter (16-frame windows): amber "hm?" from +{Z_HM:.0f}, red "surprised!" from +{Z_WOW:.0f}',
-        ["V-JEPA 2 ViT-L, 16-frame windows, scripts/surprise_curve.py", "Pexels airport lounge clip"], plot,
+        ["V-JEPA 2 ViT-L, 16-frame windows, scripts/surprise_curve.py", "Pexels waiting hall clip"], plot,
         left=110, bottom=70, right=10, top=16, top_pad=20, seed=SEED,
         grid=dict(nrows=2, ncols=1, sharex="col"))
 print("wrote", args.out)

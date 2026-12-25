@@ -9,13 +9,13 @@ Four live panels of what Meta's V-JEPA sees, on an NPU. Erase a man mid-stride a
 **Time:** About 1 hour with the compiled models from the release; about 3 hours to compile them yourself  
 **Repository:** https://github.com/SamuelAlexander/dragonwing-vjepa-world-model
 
-![The IQ-9075's four panels on an airport lounge clip. A man with an orange bag walks in, we erased him mid-stride, and panel 4 reads surprised at +16.0 where he should have been; on the unedited clip the same moment reads +4.2 (one of six board runs)](images/clip-vanish.gif)
+![The IQ-9075's four panels on a waiting hall clip. A man with an orange bag walks in, we erased him mid-stride, and panel 4 reads surprised at +16.0 where he should have been; on the unedited clip the same moment reads +4.2 (one of six board runs)](images/clip-vanish.gif)
 
 V-JEPA is Meta's family of video models trained without labels: they learn by predicting the missing parts of a video, and along the way they turn every 16x16-pixel tile of a frame into a list of numbers that describes what is there. This guide makes those numbers visible in four live panels and runs the models on the Dragonwing IQ-9075's NPU.
 
 ## See it in action
 
-The clip is a fixed camera in an airport lounge. A man with an orange bag walks across the foreground, and at 3.8 seconds he vanishes mid-stride. We made him vanish: the camera never moves, so the empty room is known, and from that frame on his pixels are replaced with it. Inside the model's view only his pixels change, so the unedited clip is the control. The pictures and numbers in this section come from PyTorch on a computer; the board's own run of the same clips is under Panel 4 below.
+The clip is a fixed camera in a waiting hall. A man with an orange bag walks across the foreground, and at 3.8 seconds he vanishes mid-stride. We made him vanish: the camera never moves, so the empty room is known, and from that frame on his pixels are replaced with it. Inside the model's view only his pixels change, so the unedited clip is the control. The pictures and numbers in this section come from PyTorch on a computer; the board's own run of the same clips is under Panel 4 below.
 
 ![Three moments of the vanish clip in the 2x2 explainer: the man tracked by panel 3, the frame after he vanishes with panel 4 hot where he was, and a second later](images/lounge-strip.jpg)
 
@@ -78,7 +78,7 @@ For the numbers in "See it in action", made with PyTorch on a computer, V-JEPA 2
 
 On the board, panel 4 uses a shorter window so it keeps up: 8 frames, every second frame of the last 0.6 seconds. The encoder reads the first 6 and the predictor guesses the last 2. Its baseline is every window seen so far rather than the whole clip, so the first few seconds score higher. Both graphs run on the second NPU core in 509 ms, so the meter updates about twice a second while the first core encodes every frame for panels 1 to 3.
 
-The meter's words on the board come from the board's own scores. We ran nine untouched clips through it (1066 windows of a desk, a basketball game and seven stock clips of people in airports, stations and other public places) and set "hm?" at the 95th percentile, +2.3, and "surprised!" at the 99th, +5.3. Eleven of the 1066 windows reach "surprised!", and seven of those are the lounge man walking by close to the camera in the full, untouched clip.
+The meter's words on the board come from the board's own scores. We ran nine untouched clips through it (1066 windows of a desk, a basketball game and seven stock clips of people in waiting halls, stations and other public places) and set "hm?" at the 95th percentile, +2.3, and "surprised!" at the 99th, +5.3. Eleven of the 1066 windows reach "surprised!", and seven of those are the lounge man walking by close to the camera in the full, untouched clip.
 
 ![Every scored window of the nine untouched clips as a dot, one row per clip, with the hm? and surprised! bands. Most sit near zero; seven of the eleven in the red band are the lounge man walking by](images/chart-thresholds.png)
 
@@ -303,7 +303,7 @@ The encoder's output matches PyTorch at a mean per-tile cosine similarity of 0.9
 
 - V-JEPA 2 and V-JEPA 2.1: Meta FAIR, [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2), MIT. The compiled models in the release are derived from them and keep that license (`LICENSES.md` in the release).
 - IntPhys: Riochet et al., [intphys.cognitive-ml.fr](https://intphys.cognitive-ml.fr), CC BY 4.0.
-- Airport lounge and basketball clips: [Pexels](https://www.pexels.com/license/), Pexels license.
+- Waiting hall and basketball clips: [Pexels](https://www.pexels.com/license/), Pexels license.
 - Montserrat: Julieta Ulanovsky and contributors, SIL Open Font License 1.1.
 
 ## License

@@ -161,7 +161,7 @@ def clip_edit(a):
     gone = int(np.argmax(np.diff(diff))) + 1
     print(f"edit: the files differ from frame {gone} ({diff[gone - 1]:.2f} -> {diff[gone]:.2f})")
     before = ("Watch the edited side",
-              "Both sides play the same airport video, frame for frame.", "edited side")
+              "Both sides play the same waiting hall video, frame for frame.", "edited side")
     after = ("Erased while he is walking",
              f"In the edited copy he is gone from {gone / fps:.1f} s on. In the original he keeps walking.", "Erased")
     x0 = 860                       # the part of the 1920 px frame he crosses
@@ -253,7 +253,7 @@ def clip_walkin(a):
     hold = (run[0] + run[-1] + 1) // 2
     print(f"walkin: panel 4 reads \"surprised!\" on frames {run[0]}-{run[-1]} (all: {red}); holding {hold}")
     before = ("Nothing in this video is edited",
-              "This is panel 4 on a plain airport video. Watch the right edge.", "Nothing")
+              "This is panel 4 on a plain waiting hall video. Watch the right edge.", "Nothing")
     after = (f"Surprised! +{RV.Z_WALK:.1f}",
              "A man walks in, and that is enough. The model did not predict someone new in the frame.",
              f"+{RV.Z_WALK:.1f}")
